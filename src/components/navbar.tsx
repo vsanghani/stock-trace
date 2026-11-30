@@ -14,6 +14,7 @@ const EXPERIMENTS = [
     { href: "/stress-test", label: "Stress Test", description: "Portfolio Scenarios" },
     { href: "/correlation", label: "Correlation", description: "Heatmap Analysis" },
     { href: "/whisper-alerts", label: "Whisper Alerts", description: "Smart Notifications" },
+    { href: "/backtest", label: "Backtest", description: "SMA crossover proof of concept" },
 ]
 
 /** Links that require a session — hidden from visitors, who would only be bounced to sign-in. */
