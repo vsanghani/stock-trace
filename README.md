@@ -38,11 +38,11 @@ npm install
 
 ### Configure Environment
 
-Create a `.env.local` file in the project root and add the variables listed in
-[Environment Variables](#environment-variables) below. Only the two Clerk keys are required — create
+Copy `.env.example` to `.env.local` and fill in the variables listed in
+[Environment Variables](#environment-variables) below. The two Clerk keys turn on sign-in — create
 a free application at [dashboard.clerk.com](https://dashboard.clerk.com) and copy its publishable and
 secret keys. Everything else is optional; price and fundamentals data comes from Yahoo Finance and
-needs no key.
+needs no key. Public pages still load when the Clerk keys are absent.
 
 `.env.local` is gitignored and must never be committed.
 
@@ -72,11 +72,14 @@ npm run typecheck
 
 ## Environment Variables
 
-This table is the single source of truth for configuration. There is no `.env.example` in the repo —
-by design, so that no file resembling an env file is ever tracked by git.
+Copy `.env.example` to `.env.local` and fill in the values you have. `.env.local` is gitignored.
+`.env.example` lists names only and contains no secrets.
 
-Set these in `.env.local` for local development, and as environment variables in your hosting
-provider for production. **Never commit real values to this file or any other tracked file.**
+Set the same names as environment variables in your hosting provider for production. **Never commit
+real values.**
+
+Both Clerk keys are required for sign-in and for every protected route. If either key is missing,
+public pages still render and protected routes return 503 instead of a server error.
 
 ### Required
 
@@ -100,7 +103,7 @@ These match the routes implemented in this app. Change them only if you move the
 
 | Variable | Scope | Description |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Client | Public base URL used for metadata, canonical URLs and the OpenRouter referer header. Defaults to `http://localhost:3000`. Set to your real domain in production. |
+| `NEXT_PUBLIC_SITE_URL` | Client | Public origin for canonical URLs, Open Graph, the sitemap, and the OpenRouter referer. Overrides the automatic host. On Vercel production an unset value uses `https://www.plutox.site`. Locally it defaults to `http://localhost:3000`. |
 | `OPENROUTER_API_KEY` | **Server — secret** | Enables AI news-sentiment scoring (senLogic) and forecast assumptions via [OpenRouter](https://openrouter.ai/keys). |
 | `ALPHA_VANTAGE_API_KEY` | **Server — secret** | News headlines feeding sentiment analysis. [Get a key](https://www.alphavantage.co/support/#api-key). |
 | `FMP_API_KEY` | **Server — secret** | Supplementary fundamentals for the DCF model. [Financial Modeling Prep](https://site.financialmodelingprep.com/developer/docs). |

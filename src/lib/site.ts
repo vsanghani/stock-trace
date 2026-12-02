@@ -108,7 +108,7 @@ export function siteUrl(): URL {
 export const SITE_TAGLINE =
     "Global market analysis for NYSE, NASDAQ, ASX, HKEX, JPX, LSE."
 
-export const COMPANY_NAME = "Vrtx Labs"
+export const COMPANY_NAME = "Vertex Labs"
 export const COMPANY_URL = "https://www.vrtxlabs.tech"
 
 /** Root metadata for `src/app/layout.tsx` */

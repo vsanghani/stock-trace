@@ -1,5 +1,7 @@
 import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
-import { NextResponse } from "next/server";
+import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
+
+import { clerkConfigured } from "@/lib/env";
 
 /**
  * Everything not listed here requires a signed-in user.
@@ -26,22 +28,72 @@ const isAuthPage = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)"]);
 
 const NOINDEX = "noindex, nofollow";
 
+const AUTH_NOT_CONFIGURED_PAGE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service unavailable | Plutox</title>
+</head>
+<body>
+<main>
+<h1>Service unavailable</h1>
+<p>Auth is not configured.</p>
+</main>
+</body>
+</html>
+`;
+
 function withNoindex(response: NextResponse) {
   response.headers.set("X-Robots-Tag", NOINDEX);
   return response;
 }
 
-export default clerkMiddleware(async (auth, request) => {
-  // The research view used to live at `/?ticker=`. Keep those links working
-  // here so the landing page itself can be statically prerendered.
+/**
+ * The research view used to live at `/?ticker=`. Keep those links working
+ * here so the landing page itself can be statically prerendered.
+ */
+function redirectLegacyTicker(request: NextRequest): NextResponse | null {
   const ticker = request.nextUrl.searchParams.get("ticker");
-  if (request.nextUrl.pathname === "/" && ticker) {
-    const url = request.nextUrl.clone();
-    url.pathname = "/dashboard";
-    url.search = "";
-    url.searchParams.set("ticker", ticker);
-    return withNoindex(NextResponse.redirect(url));
+  if (request.nextUrl.pathname !== "/" || !ticker) return null;
+
+  const url = request.nextUrl.clone();
+  url.pathname = "/dashboard";
+  url.search = "";
+  url.searchParams.set("ticker", ticker);
+  return withNoindex(NextResponse.redirect(url));
+}
+
+/**
+ * Same route split as the Clerk handler, without calling Clerk.
+ * Public pages pass through. Protected routes fail closed.
+ */
+function proxyWithoutClerk(request: NextRequest): NextResponse {
+  const redirected = redirectLegacyTicker(request);
+  if (redirected) return redirected;
+
+  if (isPublicRoute(request)) {
+    if (isAuthPage(request)) return withNoindex(NextResponse.next());
+    return NextResponse.next();
   }
+
+  if (request.nextUrl.pathname.startsWith("/api/")) {
+    return withNoindex(
+      NextResponse.json({ error: "auth not configured" }, { status: 503 })
+    );
+  }
+
+  return withNoindex(
+    new NextResponse(AUTH_NOT_CONFIGURED_PAGE, {
+      status: 503,
+      headers: { "content-type": "text/html; charset=utf-8" },
+    })
+  );
+}
+
+const clerkProxy = clerkMiddleware(async (auth, request) => {
+  const redirected = redirectLegacyTicker(request);
+  if (redirected) return redirected;
 
   if (isPublicRoute(request)) {
     if (isAuthPage(request)) {
@@ -62,6 +114,13 @@ export default clerkMiddleware(async (auth, request) => {
   await auth.protect();
   return withNoindex(NextResponse.next());
 });
+
+export default function proxy(request: NextRequest, event: NextFetchEvent) {
+  if (!clerkConfigured()) {
+    return proxyWithoutClerk(request);
+  }
+  return clerkProxy(request, event);
+}
 
 export const config = {
   matcher: [
