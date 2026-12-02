@@ -145,12 +145,13 @@ describe("metadata", () => {
         })
     })
 
-    it("credits Vertex Labs from the shared company name", () => {
-        expect(COMPANY_NAME).toBe("Vertex Labs")
+    it("credits Vrtx Labs from the shared company name", () => {
+        expect(COMPANY_NAME).toBe("Vrtx Labs")
         expect(COMPANY_URL).toBe("https://www.vrtxlabs.tech")
         const html = renderToStaticMarkup(Footer())
         expect(html).toContain("Built by")
-        expect(html).toContain("Vertex Labs")
+        expect(html).toContain("Vrtx Labs")
+        expect(html).not.toContain("Vertex Labs")
         expect(html).toContain('href="https://www.vrtxlabs.tech"')
         expect(html).toContain('target="_blank"')
         expect(html).toContain('rel="noopener noreferrer"')

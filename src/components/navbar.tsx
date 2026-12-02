@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Menu, X, ChevronDown, FlaskConical } from "lucide-react"
+import { Menu, X, ChevronDown, FlaskConical, User } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useAuth, UserButton } from "@clerk/nextjs"
 import { MarketClock } from "@/components/market-clock"
@@ -27,13 +27,7 @@ const APP_LINKS = [
     { href: "/valuation", label: "Valuation" },
 ]
 
-const PUBLIC_LINKS = [
-    { href: "/", label: "Home" },
-    { href: "/about", label: "About" },
-    { href: "/blog", label: "Blog" },
-]
-
-/** In-page links shown in the single header on the public landing page. */
+/** Same public header on every signed-out page. Hash targets stay on `/`. */
 const LANDING_LINKS = [
     { href: "#features", label: "Features" },
     { href: "#how-it-works", label: "How it works" },
@@ -41,7 +35,15 @@ const LANDING_LINKS = [
     { href: "#faq", label: "FAQ" },
     { href: "/about", label: "About" },
     { href: "/blog", label: "Blog" },
-]
+] as const
+
+export function publicNavLinks(pathname: string) {
+    return LANDING_LINKS.map((link) =>
+        link.href.startsWith("#") && pathname !== "/"
+            ? { href: `/${link.href}`, label: link.label }
+            : { href: link.href, label: link.label }
+    )
+}
 
 function NavItem({
     href,
@@ -69,6 +71,85 @@ function NavItem({
     )
 }
 
+function AccountMenu() {
+    const [open, setOpen] = React.useState(false)
+    const rootRef = React.useRef<HTMLDivElement>(null)
+    const buttonRef = React.useRef<HTMLButtonElement>(null)
+    const menuId = React.useId()
+
+    const close = React.useCallback((restoreFocus: boolean) => {
+        setOpen(false)
+        if (restoreFocus) buttonRef.current?.focus()
+    }, [])
+
+    React.useEffect(() => {
+        if (!open) return
+
+        const firstItem = document.getElementById(menuId)?.querySelector<HTMLElement>('[role="menuitem"]')
+        firstItem?.focus()
+
+        function onPointerDown(event: MouseEvent) {
+            if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+                setOpen(false)
+            }
+        }
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key === "Escape") {
+                event.preventDefault()
+                close(true)
+            }
+        }
+        document.addEventListener("mousedown", onPointerDown)
+        document.addEventListener("keydown", onKeyDown)
+        return () => {
+            document.removeEventListener("mousedown", onPointerDown)
+            document.removeEventListener("keydown", onKeyDown)
+        }
+    }, [open, menuId, close])
+
+    return (
+        <div ref={rootRef} className="relative">
+            <button
+                ref={buttonRef}
+                type="button"
+                aria-label="Account"
+                aria-expanded={open}
+                aria-haspopup="menu"
+                aria-controls={menuId}
+                onClick={() => setOpen((value) => !value)}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/60 text-foreground hover:bg-secondary/50 transition-colors"
+            >
+                <User className="h-5 w-5" aria-hidden="true" />
+            </button>
+            {open && (
+                <div
+                    id={menuId}
+                    role="menu"
+                    aria-label="Account"
+                    className="absolute right-0 top-full z-50 mt-2 w-44 rounded-xl border border-border bg-background/95 p-1.5 shadow-lg backdrop-blur-md"
+                >
+                    <Link
+                        role="menuitem"
+                        href="/sign-in"
+                        onClick={() => close(false)}
+                        className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-secondary/60 focus:bg-secondary/60 focus:outline-none"
+                    >
+                        Log in
+                    </Link>
+                    <Link
+                        role="menuitem"
+                        href="/sign-up"
+                        onClick={() => close(false)}
+                        className="block rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-secondary/60 focus:bg-secondary/60 focus:outline-none"
+                    >
+                        Sign up
+                    </Link>
+                </div>
+            )}
+        </div>
+    )
+}
+
 function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
     const [isOpen, setIsOpen] = React.useState(false)
     const [experimentsOpen, setExperimentsOpen] = React.useState(false)
@@ -87,8 +168,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
     }, [])
 
     const pathname = usePathname()
-    const onLanding = pathname === "/" && !isSignedIn
-    const links = isSignedIn ? APP_LINKS : onLanding ? LANDING_LINKS : PUBLIC_LINKS
+    const links = isSignedIn ? APP_LINKS : publicNavLinks(pathname)
     const linkClass = "text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
 
     return (
@@ -162,29 +242,12 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
                 {isSignedIn && <MarketClock />}
                 <ThemeToggle />
 
-                {isSignedIn ? (
-                    <UserButton />
-                ) : (
-                    <div className="flex items-center gap-2">
-                        <Link
-                            href="/sign-in"
-                            className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
-                        >
-                            Sign in
-                        </Link>
-                        <Link
-                            href={onLanding ? "/dashboard" : "/sign-up"}
-                            className="h-9 px-4 inline-flex items-center rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity whitespace-nowrap"
-                        >
-                            {onLanding ? "Open the app" : "Get started"}
-                        </Link>
-                    </div>
-                )}
+                {isSignedIn ? <UserButton /> : <AccountMenu />}
             </div>
 
             {/* Mobile Menu Button */}
             <div className="md:hidden flex items-center gap-2 z-50">
-                {isSignedIn && <UserButton />}
+                {isSignedIn ? <UserButton /> : <AccountMenu />}
                 <button
                     type="button"
                     onClick={() => setIsOpen(!isOpen)}
@@ -205,7 +268,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
                         id="mobile-menu"
-                        className="fixed inset-0 top-0 left-0 right-0 bottom-0 bg-background/95 backdrop-blur-xl z-40 flex flex-col pt-24 px-6 pb-8 md:hidden overflow-y-auto"
+                        className="fixed inset-0 top-0 left-0 right-0 bottom-0 bg-background z-40 flex flex-col pt-24 px-6 pb-8 md:hidden overflow-y-auto"
                     >
                         <div className="flex flex-col space-y-4">
                             {links.map((link) => (
@@ -261,25 +324,6 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
                                 </div>
                             )}
                         </div>
-
-                        {!isSignedIn && (
-                            <div className="mt-8 flex flex-col gap-3">
-                                <Link
-                                    href={onLanding ? "/dashboard" : "/sign-up"}
-                                    onClick={() => setIsOpen(false)}
-                                    className="h-12 inline-flex items-center justify-center rounded-xl bg-primary text-primary-foreground font-semibold"
-                                >
-                                    {onLanding ? "Open the app" : "Create a free account"}
-                                </Link>
-                                <Link
-                                    href="/sign-in"
-                                    onClick={() => setIsOpen(false)}
-                                    className="h-12 inline-flex items-center justify-center rounded-xl border border-border/50 font-semibold"
-                                >
-                                    Sign in
-                                </Link>
-                            </div>
-                        )}
 
                         <div className="mt-8">
                             <div className="flex items-center justify-between mb-4">

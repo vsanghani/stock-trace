@@ -177,7 +177,7 @@ export function HomePage() {
                             A look at the dashboard
                         </h2>
                         <p className="mt-4 text-muted-foreground leading-relaxed">
-                            The same cards the research view uses. Nothing in this sample is a live figure.
+                            The same cards the research view uses, filled with a dated Apple close. Not a live quote.
                         </p>
                     </div>
                     <div className="mt-12">
