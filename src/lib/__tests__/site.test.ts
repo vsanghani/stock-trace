@@ -1,6 +1,11 @@
 import { afterEach, describe, expect, it } from "vitest"
 
+import { renderToStaticMarkup } from "react-dom/server"
+
+import { Footer } from "@/components/footer"
 import {
+    COMPANY_NAME,
+    COMPANY_URL,
     LANDING_DESCRIPTION,
     landingMetadata,
     pageMetadata,
@@ -138,6 +143,17 @@ describe("metadata", () => {
                 images: [{ url: "/og.png", width: 1200, height: 630 }],
             },
         })
+    })
+
+    it("credits Vertex Labs from the shared company name", () => {
+        expect(COMPANY_NAME).toBe("Vertex Labs")
+        expect(COMPANY_URL).toBe("https://www.vrtxlabs.tech")
+        const html = renderToStaticMarkup(Footer())
+        expect(html).toContain("Built by")
+        expect(html).toContain("Vertex Labs")
+        expect(html).toContain('href="https://www.vrtxlabs.tech"')
+        expect(html).toContain('target="_blank"')
+        expect(html).toContain('rel="noopener noreferrer"')
     })
 
     it("adds twitter image alt text on the landing page", () => {

@@ -15,6 +15,7 @@ const EXPERIMENTS = [
     { href: "/stress-test", label: "Stress Test", description: "Portfolio Scenarios" },
     { href: "/correlation", label: "Correlation", description: "Heatmap Analysis" },
     { href: "/whisper-alerts", label: "Whisper Alerts", description: "Smart Notifications" },
+    { href: "/backtest", label: "Backtest", description: "SMA crossover proof of concept" },
 ]
 
 /** Links that require a session — hidden from visitors, who would only be bounced to sign-in. */
@@ -68,8 +69,7 @@ function NavItem({
     )
 }
 
-export function Navbar() {
-    const { isSignedIn } = useAuth()
+function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
     const [isOpen, setIsOpen] = React.useState(false)
     const [experimentsOpen, setExperimentsOpen] = React.useState(false)
     const [mobileExperimentsOpen, setMobileExperimentsOpen] = React.useState(false)
@@ -296,4 +296,16 @@ export function Navbar() {
             </AnimatePresence>
         </nav>
     )
+}
+
+function NavbarWithClerk() {
+    const { isSignedIn } = useAuth()
+    return <NavbarContent isSignedIn={Boolean(isSignedIn)} />
+}
+
+export function Navbar() {
+    if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim()) {
+        return <NavbarContent isSignedIn={false} />
+    }
+    return <NavbarWithClerk />
 }
