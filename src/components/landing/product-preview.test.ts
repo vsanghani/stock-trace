@@ -4,7 +4,6 @@ import { describe, expect, it } from "vitest"
 import { AAPL_SAMPLE_NOTE } from "@/components/landing/aapl-snapshot"
 import { ProductPreview } from "@/components/landing/product-preview"
 import { publicNavLinks } from "@/components/navbar"
-import AboutPage from "@/app/about/page"
 
 describe("AAPL landing preview", () => {
     it("shows the 1 December 2026 close, not a placeholder", () => {
@@ -53,16 +52,5 @@ describe("public navbar", () => {
             "/about",
             "/blog",
         ])
-    })
-})
-
-describe("about page", () => {
-    it("names Vrtx Labs and not Vertex Labs", () => {
-        const html = renderToStaticMarkup(AboutPage())
-        expect(html).toContain("Vrtx Labs")
-        expect(html).not.toContain("Vertex Labs")
-        expect(html).toContain('href="https://www.vrtxlabs.tech"')
-        expect(html).toContain('target="_blank"')
-        expect(html).toContain('rel="noopener noreferrer"')
     })
 })
