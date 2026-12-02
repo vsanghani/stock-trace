@@ -1,5 +1,5 @@
 import { formatCurrency, formatRate, formatSignedPercent } from "@/lib/format"
-import { pageMetadata } from "@/lib/site"
+import { privatePageMetadata } from "@/lib/site"
 import {
     DEFAULT_BACKTEST_CONFIG,
     DEFAULT_SMA_FAST,
@@ -16,7 +16,7 @@ import {
     DEMO_SYMBOL,
 } from "@/lib/backtest/fixture"
 
-export const metadata = pageMetadata(
+export const metadata = privatePageMetadata(
     "Backtest",
     "Proof of concept: an SMA 50/200 crossover on bundled sample prices, compared with buy and hold."
 )
