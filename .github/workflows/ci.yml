@@ -1,0 +1,61 @@
+name: CI
+
+# Runs on pull requests into development (and stacked cursor/feature branches).
+# Preview smoke from the phase-1 workflow is omitted: this tree has no
+# /api/health route and no preview-smoke matcher.
+on:
+  pull_request:
+    branches:
+      - development
+      - "feature/**"
+      - "cursor/**"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    concurrency:
+      group: verify-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Test
+        run: npm test
+
+      - name: Build
+        env:
+          NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY: pk_test_Y2xlcmsuZXhhbXBsZS5jb20k
+          CLERK_SECRET_KEY: sk_test_dummy
+          OPENROUTER_API_KEY: dummy
+          ALPHA_VANTAGE_API_KEY: dummy
+          FMP_API_KEY: dummy
+          NEXT_PUBLIC_SITE_URL: http://localhost:3000
+          NEXT_PUBLIC_CLERK_SIGN_IN_URL: /sign-in
+          NEXT_PUBLIC_CLERK_SIGN_UP_URL: /sign-up
+          NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL: /dashboard
+          NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: /dashboard
+        run: npm run build
+
+      # Full-repo lint stays visible but does not fail the check. development
+      # already has a backlog of errors in files this workflow did not touch.
+      - name: Lint (non-blocking)
+        continue-on-error: true
+        run: npm run lint
