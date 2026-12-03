@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { LegalPage } from "@/components/legal/legal-page"
-import { COMPANY_NAME, COMPANY_URL, pageMetadata, SITE_NAME } from "@/lib/site"
+import { pageMetadata, SITE_NAME } from "@/lib/site"
 
 export const metadata = pageMetadata(
     "Company",
-    `${COMPANY_NAME} — the studio behind ${SITE_NAME}.`,
+    `${SITE_NAME} is a company that provides a stock research workspace.`,
     "/company",
 )
 
@@ -12,22 +12,15 @@ export default function CompanyPage() {
     return (
         <LegalPage
             title="Company"
-            description={`${SITE_NAME} is designed, built and operated by ${COMPANY_NAME}.`}
+            description={`${SITE_NAME} is a separate company. It provides a research workspace for listed stocks.`}
         >
-            <h2>{COMPANY_NAME}</h2>
+            <h2>{SITE_NAME}</h2>
             <p>
-                {COMPANY_NAME} builds software for people who need a clear view of
-                markets and their own positions. {SITE_NAME} is our equity-research
-                product: search a listing, read the fundamentals and sentiment, then
-                pressure-test a portfolio with valuation, correlation and scenario
-                tools.
-            </p>
-            <p>
-                Learn more about the studio at{" "}
-                <Link href={COMPANY_URL} target="_blank" rel="noopener noreferrer">
-                    {COMPANY_URL.replace(/^https?:\/\//, "")}
-                </Link>
-                .
+                {SITE_NAME} is its own business. The company provides a research
+                workspace for people who need a clear view of markets and their own
+                positions: search a listing, read the fundamentals and sentiment,
+                then pressure-test a portfolio with valuation, correlation and
+                scenario tools.
             </p>
 
             <h2>The product</h2>
@@ -44,12 +37,11 @@ export default function CompanyPage() {
 
             <h2>Contact</h2>
             <p>
-                For product questions, press or partnership enquiries, reach{" "}
-                {COMPANY_NAME} through{" "}
-                <Link href={COMPANY_URL} target="_blank" rel="noopener noreferrer">
-                    the studio website
-                </Link>
-                .
+                For product questions, press or partnership enquiries, use the pages
+                on this website. The <Link href="/about">about</Link> page describes
+                the product, the <Link href="/privacy">privacy policy</Link> describes
+                how information is handled, and the <Link href="/terms">terms</Link>{" "}
+                describe the rules of use.
             </p>
         </LegalPage>
     )

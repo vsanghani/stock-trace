@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { LegalPage } from "@/components/legal/legal-page"
-import { COMPANY_NAME, COMPANY_URL, pageMetadata, SITE_NAME } from "@/lib/site"
+import { pageMetadata, SITE_NAME } from "@/lib/site"
 
 export const metadata = pageMetadata(
     "Privacy policy",
@@ -13,12 +13,12 @@ export default function PrivacyPage() {
         <LegalPage
             title="Privacy policy"
             lastUpdated="12 September 2026"
-            description={`This policy describes how ${SITE_NAME} (${COMPANY_NAME}) handles information when you use the site and the research app.`}
+            description={`This policy describes how ${SITE_NAME} handles information when you use the site and the research app.`}
         >
             <h2>Who we are</h2>
             <p>
-                {SITE_NAME} is operated by {COMPANY_NAME}. If we refer to “we” or
-                “us” in this policy, we mean {COMPANY_NAME}. The product is available
+                {SITE_NAME} is a separate company. If we refer to “we” or
+                “us” in this policy, we mean {SITE_NAME}. The product is available
                 at this website and related pages we publish.
             </p>
 
@@ -96,12 +96,8 @@ export default function PrivacyPage() {
             <p>
                 You can close your account through the account menu, clear local
                 tool data in your browser, and request access or deletion of
-                account information via{" "}
-                <Link href={COMPANY_URL} target="_blank" rel="noopener noreferrer">
-                    {COMPANY_NAME}
-                </Link>
-                . Where a data-protection law gives you further rights, we will
-                honour a valid request.
+                account information. Where a data-protection law gives you further
+                rights, we will honour a valid request.
             </p>
 
             <h2>Children</h2>
@@ -119,11 +115,8 @@ export default function PrivacyPage() {
 
             <h2>Contact</h2>
             <p>
-                Privacy questions can be sent to {COMPANY_NAME} through{" "}
-                <Link href={COMPANY_URL} target="_blank" rel="noopener noreferrer">
-                    {COMPANY_URL.replace(/^https?:\/\//, "")}
-                </Link>
-                . See also our <Link href="/terms">terms of use</Link>.
+                Privacy questions about this policy are handled by {SITE_NAME}. See
+                also our <Link href="/terms">terms of use</Link>.
             </p>
         </LegalPage>
     )

@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { LegalPage } from "@/components/legal/legal-page"
-import { COMPANY_NAME, COMPANY_URL, pageMetadata, SITE_NAME } from "@/lib/site"
+import { pageMetadata, SITE_NAME } from "@/lib/site"
 
 export const metadata = pageMetadata(
     "Terms of use",
@@ -13,7 +13,7 @@ export default function TermsPage() {
         <LegalPage
             title="Terms of use"
             lastUpdated="12 September 2026"
-            description={`These terms govern access to ${SITE_NAME}, a research product operated by ${COMPANY_NAME}. By using the site you agree to them.`}
+            description={`These terms govern access to ${SITE_NAME}. By using the site you agree to them.`}
         >
             <h2>The service</h2>
             <p>
@@ -66,7 +66,7 @@ export default function TermsPage() {
             <h2>Intellectual property</h2>
             <p>
                 {SITE_NAME}, its design and original content belong to{" "}
-                {COMPANY_NAME} or our licensors. Market data and third-party marks
+                {SITE_NAME} or our licensors. Market data and third-party marks
                 remain the property of their owners. You may not copy the product
                 or present it as your own.
             </p>
@@ -83,7 +83,7 @@ export default function TermsPage() {
                 The service is provided “as is” and “as available”, without
                 warranties of any kind, including accuracy, completeness or
                 fitness for a particular purpose. To the fullest extent permitted
-                by law, {COMPANY_NAME} is not liable for any loss arising from
+                by law, {SITE_NAME} is not liable for any loss arising from
                 your use of {SITE_NAME} or from reliance on data shown in it,
                 including lost profits or investment losses. Where liability
                 cannot be excluded, it is limited to the amount you paid us for
@@ -100,11 +100,7 @@ export default function TermsPage() {
 
             <h2>Contact</h2>
             <p>
-                Questions about these terms can be sent to {COMPANY_NAME} through{" "}
-                <Link href={COMPANY_URL} target="_blank" rel="noopener noreferrer">
-                    {COMPANY_URL.replace(/^https?:\/\//, "")}
-                </Link>
-                .
+                Questions about these terms are handled by {SITE_NAME}.
             </p>
         </LegalPage>
     )
