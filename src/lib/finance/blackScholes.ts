@@ -139,6 +139,11 @@ export function theta(inputs: BlackScholesInputs): number {
     return annual / DAYS_PER_YEAR
 }
 
+/** Theta per year, before the calendar-day scaling used by `theta`. */
+export function thetaPerYear(inputs: BlackScholesInputs): number {
+    return theta(inputs) * DAYS_PER_YEAR
+}
+
 /** Vega per one percentage point change in volatility. */
 export function vega(inputs: BlackScholesInputs): number {
     const i = resolve(inputs)

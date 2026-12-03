@@ -16,9 +16,11 @@ const isPublicRoute = createRouteMatcher([
   "/company",
   "/privacy",
   "/terms",
+  "/tools/options-calculator",
   "/sign-in(.*)",
   "/sign-up(.*)",
   "/api/search",
+  "/api/quote",
   "/robots.txt",
   "/sitemap.xml",
 ]);

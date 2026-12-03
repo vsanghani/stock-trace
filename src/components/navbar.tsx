@@ -25,6 +25,7 @@ const APP_LINKS = [
     { href: "/pnl-calculator", label: "PnL Calculator" },
     { href: "/options", label: "Options" },
     { href: "/valuation", label: "Valuation" },
+    { href: "/tools/options-calculator", label: "Calculator" },
 ]
 
 /** Same public header on every signed-out page. Hash targets stay on `/`. */
@@ -33,6 +34,7 @@ const LANDING_LINKS = [
     { href: "#how-it-works", label: "How it works" },
     { href: "#preview", label: "Preview" },
     { href: "#faq", label: "FAQ" },
+    { href: "/tools/options-calculator", label: "Calculator" },
     { href: "/about", label: "About" },
     { href: "/blog", label: "Blog" },
 ] as const
