@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { LegalPage } from "@/components/legal/legal-page"
-import { COMPANY_NAME, COMPANY_URL, pageMetadata, SITE_NAME } from "@/lib/site"
+import { pageMetadata, SITE_NAME } from "@/lib/site"
 
 export const metadata = pageMetadata(
     "About us",
-    `Who we are and why we built ${SITE_NAME}.`,
+    `${SITE_NAME} is a separate company and a research workspace for listed stocks.`,
     "/about",
 )
 
@@ -47,13 +47,10 @@ export default function AboutPage() {
                 decision.
             </p>
 
-            <h2>Who builds it</h2>
+            <h2>The company</h2>
             <p>
-                {SITE_NAME} is a product of{" "}
-                <Link href={COMPANY_URL} target="_blank" rel="noopener noreferrer">
-                    {COMPANY_NAME}
-                </Link>
-                . Read more on our{" "}
+                {SITE_NAME} is a separate company. This site is its research
+                workspace for listed companies. Read more on our{" "}
                 <Link href="/company">company</Link> page, or review how we handle
                 data in the <Link href="/privacy">privacy policy</Link> and{" "}
                 <Link href="/terms">terms</Link>.

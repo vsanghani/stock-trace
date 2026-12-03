@@ -152,6 +152,7 @@ describe("metadata", () => {
         expect(html).toContain("Built by")
         expect(html).toContain("Vrtx Labs")
         expect(html).not.toContain("Vertex Labs")
+        expect(html.toLowerCase()).not.toContain("studio")
         expect(html).toContain('href="https://www.vrtxlabs.tech"')
         expect(html).toContain('target="_blank"')
         expect(html).toContain('rel="noopener noreferrer"')
