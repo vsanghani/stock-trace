@@ -9,6 +9,7 @@ import {
     intrinsicValue,
     normCdf,
     theta,
+    thetaPerYear,
     vega,
     yearsToExpiry,
 } from "../blackScholes"
@@ -72,6 +73,7 @@ describe("greeks", () => {
         expect(gamma(baseCall)).toBeCloseTo(0.018762, 5)
         expect(vega(baseCall)).toBeCloseTo(0.37524, 5)
         expect(theta(baseCall)).toBeCloseTo(-0.017573, 5)
+        expect(thetaPerYear(baseCall)).toBeCloseTo(theta(baseCall) * 365, 8)
     })
 
     it("relates call and put delta through parity", () => {

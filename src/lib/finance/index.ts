@@ -43,6 +43,7 @@ export {
     normPdf,
     rho,
     theta,
+    thetaPerYear,
     vega,
     yearsToExpiry,
 } from "./blackScholes"

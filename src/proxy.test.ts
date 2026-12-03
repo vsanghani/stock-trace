@@ -35,7 +35,7 @@ describe("proxy without clerk keys", () => {
         delete env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
         delete env.CLERK_SECRET_KEY
 
-        for (const path of ["/", "/blog", "/blog/hello", "/about", "/company", "/privacy", "/terms", "/api/search", "/robots.txt", "/sitemap.xml"]) {
+        for (const path of ["/", "/blog", "/blog/hello", "/about", "/company", "/privacy", "/terms", "/tools/options-calculator", "/api/search", "/api/quote", "/robots.txt", "/sitemap.xml"]) {
             const response = await run(path)
             expect(response.status, path).toBe(200)
             expect(response.headers.get("x-middleware-next"), path).toBe("1")
