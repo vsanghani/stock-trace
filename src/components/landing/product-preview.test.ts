@@ -32,7 +32,7 @@ describe("public navbar", () => {
         const blog = publicNavLinks("/blog")
         const privacy = publicNavLinks("/privacy")
 
-        expect(home).toEqual(["Features", "How it works", "Preview", "FAQ", "About", "Blog"])
+        expect(home).toEqual(["Features", "How it works", "Preview", "FAQ", "Calculator", "About", "Blog"])
         for (const links of [about, blog, privacy]) {
             expect(links.map((link) => link.label)).toEqual(home)
             expect(links.map((link) => link.href)).toEqual([
@@ -40,6 +40,7 @@ describe("public navbar", () => {
                 "/#how-it-works",
                 "/#preview",
                 "/#faq",
+                "/tools/options-calculator",
                 "/about",
                 "/blog",
             ])
@@ -49,6 +50,7 @@ describe("public navbar", () => {
             "#how-it-works",
             "#preview",
             "#faq",
+            "/tools/options-calculator",
             "/about",
             "/blog",
         ])
