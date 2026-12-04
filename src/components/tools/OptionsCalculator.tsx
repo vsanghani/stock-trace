@@ -5,54 +5,42 @@ import { Loader2 } from "lucide-react"
 
 import { priceOption } from "@/lib/finance/optionCalculator"
 import type { OptionType } from "@/lib/finance"
-
-const GREEK_HELP = {
-    delta: "How much the option price moves when the underlying moves by 1.",
-    gamma: "How much delta changes when the underlying moves by 1.",
-    thetaDay: "How much value the option loses in one calendar day, all else equal.",
-    thetaYear: "The same decay expressed over a 365-day year.",
-    vega: "How much the price moves when volatility rises by 1 percentage point.",
-    rho: "How much the price moves when the risk-free rate rises by 1 percentage point.",
-} as const
+import { HelpButton, HelpPanel, useSingleHelp } from "@/components/tools/CalculatorHelp"
+import { formatOutput } from "@/components/tools/formatOutput"
+import type { HelpId } from "@/components/tools/helpCopy"
 
 function Field({
+    id,
     label,
-    hint,
+    help,
     children,
 }: {
+    id?: HelpId
     label: string
-    hint?: string
+    help?: HelpControls
     children: React.ReactNode
 }) {
     return (
         <label className="block space-y-1.5">
             <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {label}
-                {hint ? <Help text={hint} /> : null}
+                {id && help ? (
+                    <HelpButton
+                        id={id}
+                        label={label}
+                        open={help.openId === id}
+                        onToggle={help.toggle}
+                    />
+                ) : null}
             </span>
             {children}
         </label>
     )
 }
 
-function Help({ text }: { text: string }) {
-    return (
-        <span className="group relative inline-flex">
-            <button
-                type="button"
-                aria-label={text}
-                className="inline-flex h-4 w-4 items-center justify-center rounded-full border border-border text-[10px] font-bold normal-case tracking-normal text-muted-foreground"
-            >
-                ?
-            </button>
-            <span
-                role="tooltip"
-                className="pointer-events-none invisible absolute left-1/2 top-full z-20 mt-1 w-56 -translate-x-1/2 rounded-lg border border-border bg-background px-2.5 py-2 text-left text-xs font-normal normal-case tracking-normal text-foreground shadow-lg group-focus-within:visible group-hover:visible"
-            >
-                {text}
-            </span>
-        </span>
-    )
+interface HelpControls {
+    openId: HelpId | null
+    toggle: (id: HelpId, node: HTMLButtonElement) => void
 }
 
 const inputClass =
@@ -72,6 +60,7 @@ export function OptionsCalculator() {
     const [lookupNote, setLookupNote] = React.useState<string | null>(null)
     const [lookupError, setLookupError] = React.useState<string | null>(null)
     const [lookupLoading, setLookupLoading] = React.useState(false)
+    const help = useSingleHelp()
 
     const parsed = parseInputs({ type, spot, strike, days, rate, dividend, vol, market })
     const result = parsed.ok ? priceOption(parsed.value) : null
@@ -181,16 +170,16 @@ export function OptionsCalculator() {
                         <Field label="Expiry date">
                             <input type="date" value={expiry} onChange={(e) => applyExpiry(e.target.value)} className={inputClass} />
                         </Field>
-                        <Field label="Risk-free rate %" hint="Annual continuously compounded rate. 5 means 5%.">
+                        <Field id="riskFreeRate" label="Risk-free rate %" help={help}>
                             <input value={rate} onChange={(e) => setRate(e.target.value)} inputMode="decimal" className={inputClass} />
                         </Field>
-                        <Field label="Dividend yield %" hint="Continuous dividend yield. 0 means none.">
+                        <Field id="dividendYield" label="Dividend yield %" help={help}>
                             <input value={dividend} onChange={(e) => setDividend(e.target.value)} inputMode="decimal" className={inputClass} />
                         </Field>
-                        <Field label="Volatility %" hint="Annualised volatility. 20 means 20%.">
+                        <Field id="volatility" label="Volatility %" help={help}>
                             <input value={vol} onChange={(e) => setVol(e.target.value)} inputMode="decimal" className={inputClass} />
                         </Field>
-                        <Field label="Market price" hint="Optional. Used only to solve implied volatility.">
+                        <Field id="marketPrice" label="Market price" help={help}>
                             <input value={market} onChange={(e) => setMarket(e.target.value)} inputMode="decimal" placeholder="Optional" className={inputClass} />
                         </Field>
                     </div>
@@ -199,24 +188,37 @@ export function OptionsCalculator() {
 
                 <section className="space-y-4" aria-live="polite">
                     <div className="glass rounded-2xl p-5 sm:p-6">
-                        <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Theoretical price</p>
-                        <p className="mt-2 font-mono text-4xl font-bold">{result ? formatNumber(result.price) : "—"}</p>
+                        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                            Theoretical price
+                            <HelpButton
+                                id="price"
+                                label="Theoretical price"
+                                open={help.openId === "price"}
+                                onToggle={help.toggle}
+                            />
+                        </p>
+                        <p className="mt-2 font-mono text-4xl font-bold">{result ? formatOutput(result.price) : "—"}</p>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
-                        <Metric label="Delta" value={result?.delta} help={GREEK_HELP.delta} digits={4} />
-                        <Metric label="Gamma" value={result?.gamma} help={GREEK_HELP.gamma} digits={5} />
-                        <Metric label="Theta / day" value={result?.thetaPerDay} help={GREEK_HELP.thetaDay} digits={5} />
-                        <Metric label="Theta / year" value={result?.thetaPerYear} help={GREEK_HELP.thetaYear} digits={4} />
-                        <Metric label="Vega / 1%" value={result?.vega} help={GREEK_HELP.vega} digits={5} />
-                        <Metric label="Rho / 1%" value={result?.rho} help={GREEK_HELP.rho} digits={4} />
+                        <Metric id="delta" label="Delta" value={result?.delta} help={help} />
+                        <Metric id="gamma" label="Gamma" value={result?.gamma} help={help} />
+                        <Metric id="thetaDay" label="Theta / day" value={result?.thetaPerDay} help={help} />
+                        <Metric id="thetaYear" label="Theta / year" value={result?.thetaPerYear} help={help} />
+                        <Metric id="vega" label="Vega / 1%" value={result?.vega} help={help} />
+                        <Metric id="rho" label="Rho / 1%" value={result?.rho} help={help} />
                     </div>
                     <div className="glass rounded-2xl p-5 sm:p-6">
                         <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                             Implied volatility
-                            <Help text="Newton-Raphson on the model price, with bisection if the slope vanishes. No solution when the quote is below intrinsic value or beyond the model range." />
+                            <HelpButton
+                                id="impliedVolatility"
+                                label="Implied volatility"
+                                open={help.openId === "impliedVolatility"}
+                                onToggle={help.toggle}
+                            />
                         </p>
                         <p className="mt-2 font-mono text-2xl font-bold">
-                            {result?.impliedVolatility != null ? `${(result.impliedVolatility * 100).toFixed(2)}%` : "—"}
+                            {result?.impliedVolatility != null ? `${formatOutput(result.impliedVolatility * 100)}%` : "—"}
                         </p>
                         {result?.impliedVolatilityNote ? (
                             <p className="mt-2 text-sm text-muted-foreground">{result.impliedVolatilityNote}</p>
@@ -227,6 +229,8 @@ export function OptionsCalculator() {
                 </section>
             </div>
 
+            <HelpPanel id={help.openId} anchor={help.anchor} />
+
             <p className="mt-8 max-w-3xl text-xs leading-relaxed text-muted-foreground">
                 Educational only, not financial advice. This is a European Black-Scholes-Merton model with constant
                 volatility. It is not a quote, a recommendation, or a prediction of what an option will be worth.
@@ -236,29 +240,30 @@ export function OptionsCalculator() {
 }
 
 function Metric({
+    id,
     label,
     value,
     help,
-    digits,
 }: {
+    id: HelpId
     label: string
     value: number | undefined
-    help: string
-    digits: number
+    help: HelpControls
 }) {
     return (
         <div className="glass rounded-xl p-4">
             <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {label}
-                <Help text={help} />
+                <HelpButton
+                    id={id}
+                    label={label}
+                    open={help.openId === id}
+                    onToggle={help.toggle}
+                />
             </p>
-            <p className="mt-1 font-mono text-lg font-semibold">{value == null ? "—" : value.toFixed(digits)}</p>
+            <p className="mt-1 font-mono text-lg font-semibold">{value == null ? "—" : formatOutput(value)}</p>
         </div>
     )
-}
-
-function formatNumber(value: number): string {
-    return value.toLocaleString("en-US", { minimumFractionDigits: 4, maximumFractionDigits: 4 })
 }
 
 function formatMoney(value: number, currency: string): string {
