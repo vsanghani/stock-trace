@@ -18,5 +18,7 @@ describe("OptionsCalculator", () => {
         expect(html).toContain('aria-expanded="false"')
         expect(html).toContain("Explain Delta")
         expect(html).not.toContain("Vertex")
+        expect(html).not.toContain("Use spot")
+        expect(html).toContain("Ticker")
     })
 })
