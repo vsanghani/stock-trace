@@ -35,7 +35,7 @@ describe("proxy without clerk keys", () => {
         delete env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY
         delete env.CLERK_SECRET_KEY
 
-        for (const path of ["/", "/blog", "/blog/hello", "/about", "/company", "/privacy", "/terms", "/tools/options-calculator", "/api/search", "/api/quote", "/robots.txt", "/sitemap.xml"]) {
+        for (const path of ["/", "/blog", "/blog/hello", "/playbook", "/playbook/what-is-a-stock", "/about", "/company", "/privacy", "/terms", "/tools/options-calculator", "/api/search", "/api/quote", "/robots.txt", "/sitemap.xml"]) {
             const response = await run(path)
             expect(response.status, path).toBe(200)
             expect(response.headers.get("x-middleware-next"), path).toBe("1")
@@ -47,6 +47,14 @@ describe("proxy without clerk keys", () => {
             expect(response.headers.get("x-middleware-next"), path).toBe("1")
             expect(response.headers.get("x-robots-tag"), path).toBe("noindex, nofollow")
         }
+
+        const playbook = await run("/tutorials")
+        expect(playbook.status).toBe(308)
+        expect(playbook.headers.get("location")).toBe("http://localhost:3000/playbook")
+
+        const playbookGuide = await run("/tutorials/options-greeks?from=old")
+        expect(playbookGuide.status).toBe(308)
+        expect(playbookGuide.headers.get("location")).toBe("http://localhost:3000/playbook/options-greeks?from=old")
 
         const legacy = await run("/?ticker=AAPL")
         expect(legacy.status).toBe(307)

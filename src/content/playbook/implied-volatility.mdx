@@ -1,0 +1,66 @@
+---
+title: "Implied volatility"
+summary: "Implied volatility is the future movement embedded in an option's price. It is not a promise of how far the price will move, and it is not past volatility."
+updated: "2026-12-05"
+category: options
+order: 3
+related:
+  - options-greeks
+  - what-are-options
+  - basic-options-strategies
+keywords:
+  - implied volatility
+  - what is IV
+  - option volatility
+  - historical volatility
+---
+
+Implied volatility is a reading of an option's price, translated into a familiar unit: how widely the underlying might move, as an annualized percentage. The translation runs through a model. You start with the premium the market is charging, and you ask what volatility input would make the model produce that premium. The answer is the implied volatility.
+
+It is a description of the price. It is not a forecast you can cash, and it is not a fact about what the share will do next month.
+
+The sensitivity of the premium to that number is vega, one of the [Greeks](/playbook/options-greeks). The contract the premium belongs to is described in [what are options](/playbook/what-are-options).
+
+## The volatility inside the price
+
+A pricing model needs inputs: the share price, the strike, the time left, interest rates, dividends, and a volatility. The first ones are observable or stated. Volatility is the one people argue about, because it is about the future.
+
+If you know all the other inputs and you know the market premium, you can solve backwards for the volatility that lines the model up with the premium. That solved number is implied volatility. On this site, the [options calculator](/tools/options-calculator) does that when you enter a market price. A result of 22 percent means that quote lines up with 22 percent annual volatility in this model. If the quote is too low or too high for any volatility, there is no solution, and the calculator says so.
+
+"Annual" means the figure is scaled to a year, the way interest rates usually are. A 20 percent implied volatility is not a statement that the share will move 20 percent, up or down, over the option's life. Under the model's own assumptions, it describes the spread of possible prices. It is not a target the share is supposed to hit. You do not need the formula to use the number carefully. You need to avoid reading it as a destination.
+
+## Implied is not historical
+
+Historical volatility is calculated from past price changes over a window you choose. It answers, "how wide were the moves we already saw?" Implied volatility answers, "how wide a set of future moves is the option market charging for right now?"
+
+The two numbers can sit far apart. The past can be quiet while the option market is expensive, because a known event is ahead. The past can be violent while the option market is cheaper, because that violence is considered over. Neither number corrects the other. They are answers to different questions.
+
+When you compare them, keep the windows honest. A historical figure from a one-week sample and an implied figure from a one-year option are not a pair. Even a matched pair is a conversation, not a signal with a built-in profit.
+
+## Why a higher number usually means a richer premium
+
+All else equal, a higher volatility input makes both calls and puts more expensive in the standard model. The chance of finishing far in the money is larger, and the buyer of an option benefits from large moves in the direction that helps that option. The seller is offering insurance against that move and charges more when the perceived range is wide.
+
+So a rise in implied volatility tends to lift the premiums of long options, and a fall tends to cheapen them, even if the share price does not change. That is vega, observed from the other direction. It is also why a long option can lose money on a day the share did what you hoped, if implied volatility fell by enough to outweigh the share move. The price of the option had two jobs. You watched one of them.
+
+## Events and the drop that can follow them
+
+Before a scheduled event, such as an earnings release or a regulatory decision, option prices often include the chance of a large jump. Implied volatility can sit higher into the event than it does on an ordinary week. After the news is out, that particular uncertainty is gone. Implied volatility often falls. Traders call the fall a crush. The word is informal. The mechanism is the removal of an uncertain event from the set of things the premium had to pay for.
+
+The share can jump and the option can still disappoint the buyer, if the jump is smaller than the move the premium was charging for, or if the drop in implied volatility is large. The seller, who was short that volatility, is on the other side of the same move, and is hurt if the jump is larger than the premium contemplated.
+
+None of this is a calendar of trades. Event premiums exist because the outcome is uncertain. Selling them because "volatility always falls afterward" pretends a tendency is a rule. It is not a rule, and the loss when the tendency fails can be larger than several quiet events paid you. Sizes and obligations are in [basic options strategies and their risks](/playbook/basic-options-strategies).
+
+## How traders talk about high and low
+
+You will see implied volatility compared with its own past: higher or lower than it has been for that underlying over a chosen lookback. Those comparisons are relative. "Low" means low for this share lately. It does not mean the options are a bargain, and it does not mean the share is safe. A share can deserve a low implied volatility because its business is stable, or a high one because its business is not.
+
+Different strikes on the same expiry often carry different implied volatilities. A single number for "the" implied volatility of a share is usually one chosen contract, often near the money, or an index of several. Before you compare two figures, know which contract each one came from.
+
+Index implied volatility, published under various names in various markets, is the same idea applied to index options. It measures the index option market's priced-in range. It is not a fear thermometer with a moral, and a high reading is not by itself a buy or a sell of anything.
+
+## What to do with the number
+
+Use implied volatility to understand the premium you are about to pay or receive. Ask what move, in rough terms, the premium is charging for, and whether the share would have to do something you consider unlikely for a long option to finish in the money by enough to cover that premium. For a short option, ask whether the premium is enough to pay you for an obligation that can cost more than the premium.
+
+Then change the volatility input in the [options calculator](/tools/options-calculator) and see the model price move. If a small change in the volatility assumption changes your conclusion, the conclusion was the assumption. That is a useful thing to notice before the order, and a cheaper place to notice it than in the account.
