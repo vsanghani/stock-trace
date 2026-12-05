@@ -8,6 +8,13 @@ import type { OptionType } from "@/lib/finance"
 import { HelpButton, HelpPanel, useSingleHelp } from "@/components/tools/CalculatorHelp"
 import { formatOutput } from "@/components/tools/formatOutput"
 import type { HelpId } from "@/components/tools/helpCopy"
+import {
+    TICKER_DEBOUNCE_MS,
+    TickerLookupQueue,
+    normalizeTicker,
+    spotNote,
+    type SpotQuote,
+} from "@/components/tools/tickerLookup"
 
 function Field({
     id,
@@ -61,6 +68,58 @@ export function OptionsCalculator() {
     const [lookupError, setLookupError] = React.useState<string | null>(null)
     const [lookupLoading, setLookupLoading] = React.useState(false)
     const help = useSingleHelp()
+    const lookupQueue = React.useRef(new TickerLookupQueue())
+    const lookupTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null)
+
+    const lookupSpot = React.useCallback(async (raw: string) => {
+        const symbol = normalizeTicker(raw)
+        if (!symbol) return
+
+        const { generation, signal } = lookupQueue.current.start()
+        setLookupLoading(true)
+        setLookupError(null)
+
+        try {
+            const response = await fetch(`/api/quote?ticker=${encodeURIComponent(symbol)}`, { signal })
+            const body = (await response.json()) as SpotQuote & { error?: string }
+            if (!lookupQueue.current.isCurrent(generation)) return
+            if (!response.ok || typeof body.price !== "number") {
+                throw new Error(body.error ?? `No price for ${symbol}`)
+            }
+            setSpot(String(body.price))
+            setLookupNote(spotNote({ ...body, symbol: body.symbol || symbol }))
+            setLookupError(null)
+        } catch (cause) {
+            if (signal.aborted || !lookupQueue.current.isCurrent(generation)) return
+            setLookupNote(null)
+            setLookupError(
+                cause instanceof Error && cause.message
+                    ? cause.message
+                    : "Could not fetch a price. The underlying price was left unchanged."
+            )
+        } finally {
+            if (lookupQueue.current.isCurrent(generation)) setLookupLoading(false)
+        }
+    }, [])
+
+    React.useEffect(() => {
+        const symbol = normalizeTicker(ticker)
+        if (!symbol) {
+            setLookupLoading(false)
+            return
+        }
+        lookupTimer.current = setTimeout(() => {
+            void lookupSpot(symbol)
+        }, TICKER_DEBOUNCE_MS)
+        return () => {
+            if (lookupTimer.current) clearTimeout(lookupTimer.current)
+        }
+    }, [ticker, lookupSpot])
+
+    function lookupNow() {
+        if (lookupTimer.current) clearTimeout(lookupTimer.current)
+        void lookupSpot(ticker)
+    }
 
     const parsed = parseInputs({ type, spot, strike, days, rate, dividend, vol, market })
     const result = parsed.ok ? priceOption(parsed.value) : null
@@ -87,26 +146,6 @@ export function OptionsCalculator() {
         setDays(String(Math.max(0, diff)))
     }
 
-    async function lookupSpot(event: React.FormEvent) {
-        event.preventDefault()
-        const symbol = ticker.trim()
-        if (!symbol) return
-        setLookupLoading(true)
-        setLookupError(null)
-        setLookupNote(null)
-        try {
-            const response = await fetch(`/api/quote?ticker=${encodeURIComponent(symbol)}`)
-            const body = await response.json()
-            if (!response.ok) throw new Error(body.error ?? "No price")
-            setSpot(String(body.price))
-            setLookupNote(`${body.symbol} · ${body.name} · ${formatMoney(body.price, body.currency)}`)
-        } catch (cause) {
-            setLookupError(cause instanceof Error ? cause.message : "No price")
-        } finally {
-            setLookupLoading(false)
-        }
-    }
-
     return (
         <div className="container mx-auto max-w-5xl px-4 py-10">
             <header className="max-w-2xl space-y-3">
@@ -119,7 +158,13 @@ export function OptionsCalculator() {
             </header>
 
             <div className="mt-8 grid gap-6 lg:grid-cols-2">
-                <form className="glass space-y-5 rounded-2xl p-5 sm:p-6" onSubmit={lookupSpot}>
+                <form
+                    className="glass space-y-5 rounded-2xl p-5 sm:p-6"
+                    onSubmit={(event) => {
+                        event.preventDefault()
+                        lookupNow()
+                    }}
+                >
                     <div className="grid grid-cols-2 gap-2">
                         {(["call", "put"] as const).map((choice) => (
                             <button
@@ -138,24 +183,31 @@ export function OptionsCalculator() {
                         ))}
                     </div>
 
-                    <div className="flex flex-col gap-2 sm:flex-row">
-                        <input
-                            value={ticker}
-                            onChange={(event) => setTicker(event.target.value)}
-                            placeholder="Ticker, e.g. AAPL"
-                            aria-label="Ticker"
-                            className={inputClass}
-                        />
-                        <button
-                            type="submit"
-                            disabled={lookupLoading || ticker.trim() === ""}
-                            className="h-11 shrink-0 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground disabled:opacity-50"
-                        >
-                            {lookupLoading ? <Loader2 className="mx-auto h-4 w-4 animate-spin" /> : "Use spot"}
-                        </button>
+                    <div className="space-y-1.5">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Ticker</span>
+                        <div className="relative">
+                            <input
+                                value={ticker}
+                                onChange={(event) => setTicker(event.target.value.toUpperCase())}
+                                onBlur={lookupNow}
+                                placeholder="AAPL"
+                                aria-label="Ticker"
+                                aria-busy={lookupLoading}
+                                autoCapitalize="characters"
+                                autoCorrect="off"
+                                spellCheck={false}
+                                className={inputClass}
+                            />
+                            {lookupLoading ? (
+                                <Loader2 className="pointer-events-none absolute right-3 top-3 h-4 w-4 animate-spin text-muted-foreground" />
+                            ) : null}
+                        </div>
+                        {lookupLoading ? (
+                            <p className="text-sm text-muted-foreground">Looking up {normalizeTicker(ticker)}…</p>
+                        ) : null}
+                        {lookupNote ? <p className="text-sm text-muted-foreground">{lookupNote}</p> : null}
+                        {lookupError ? <p className="text-sm text-red-500">{lookupError}</p> : null}
                     </div>
-                    {lookupNote ? <p className="text-sm text-muted-foreground">{lookupNote}</p> : null}
-                    {lookupError ? <p className="text-sm text-red-500">{lookupError}</p> : null}
 
                     <div className="grid gap-4 sm:grid-cols-2">
                         <Field label="Underlying price">
@@ -264,14 +316,6 @@ function Metric({
             <p className="mt-1 font-mono text-lg font-semibold">{value == null ? "—" : formatOutput(value)}</p>
         </div>
     )
-}
-
-function formatMoney(value: number, currency: string): string {
-    try {
-        return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(value)
-    } catch {
-        return value.toFixed(2)
-    }
 }
 
 function parseInputs(raw: {
