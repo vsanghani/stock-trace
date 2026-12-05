@@ -1,14 +1,18 @@
 name: CI
 
-# Runs on pull requests into development (and stacked cursor/feature branches).
-# Preview smoke from the phase-1 workflow is omitted: this tree has no
-# /api/health route and no preview-smoke matcher.
+# Runs on pull requests into development or main (and stacked cursor/feature
+# branches), and on pushes to main. Preview smoke from the phase-1 workflow is
+# omitted: this tree has no /api/health route and no preview-smoke matcher.
 on:
   pull_request:
     branches:
       - development
+      - main
       - "feature/**"
       - "cursor/**"
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
