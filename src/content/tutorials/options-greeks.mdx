@@ -1,0 +1,76 @@
+---
+title: "Options Greeks explained"
+summary: "The Greeks estimate how an option price changes when the share, time, volatility, or rates change. They are model outputs with other inputs held still."
+updated: "2026-12-05"
+category: options
+order: 2
+related:
+  - what-are-options
+  - implied-volatility
+  - basic-options-strategies
+keywords:
+  - option greeks
+  - delta gamma theta vega
+  - what is delta
+  - option price sensitivity
+---
+
+Greeks are a vocabulary for "what would the option price do if one input moved and the others did not." They come from a pricing model. They are estimates, not a quote from the exchange and not a promise about tomorrow.
+
+The model behind the calculator on this site is Black-Scholes. Like any model, it simplifies the market. It holds the other inputs constant while it measures one of them, and it does not know the next trade. Use the Greeks to see which risk you are taking. Do not use them as a forecast of profit.
+
+If the words call, put, strike, expiry, and premium are still new, read [what are options](/tutorials/what-are-options) first. The rest of this page assumes those.
+
+## What a Greek is
+
+Each Greek is a slope. Delta is the slope of the option price against the share price. Vega is the slope against volatility. The number is only as good as the "everything else held still" clause. In the real market, the share, the clock, and volatility often move in the same hour. The option's actual change can differ from any single Greek.
+
+The sign matters as much as the size. A negative number means the option price moves the other way from that input. Long calls and long puts do not share signs on every Greek.
+
+You can see the same measures, for numbers you type yourself, in the [options calculator](/tools/options-calculator). The definitions below match that tool. A result there is a model value, not a live market quote.
+
+## Delta
+
+Delta estimates how much the option price changes when the underlying price moves by 1, with every other input held still. A delta of 0.60 means the model option moves about 0.60 for a 1 rise in the share, and about 0.60 the other way for a 1 fall.
+
+In this kind of model, call deltas run from 0 to 1. Put deltas run from 0 to -1. A deep in-the-money call behaves a bit like the share: delta near 1. A far out-of-the-money call barely responds: delta near 0. A put's negative delta means the put rises when the share falls.
+
+Delta is also a rough language for how much share exposure the option resembles. A call with delta 0.50 on a contract that covers 100 shares behaves, for small moves, a bit like 50 shares. That comparison is a teaching aid for small moves. It fails as a description of large moves, because delta itself changes. The name of that change is gamma.
+
+## Gamma
+
+Gamma estimates how much delta changes when the underlying moves by 1. A gamma of 0.05 means delta rises by about 0.05 if the share rises by 1.
+
+Gamma is largest when the share is near the strike and time is short. That is where a small move in the share can flip an option from nearly worthless to valuable, or the reverse. Far from the strike, with lots of time, delta is stickier and gamma is smaller.
+
+For a long option, gamma is positive: if the share rises, a call's delta rises, so the call picks up speed in the direction of the move. For a short option, you have taken the other side of that. Large moves hurt the seller faster than a single delta snapshot suggested. This is one reason a short option can lose more than the premium collected, and faster than a calm day would imply.
+
+## Theta
+
+Theta is time decay. On the calculator, theta per day is how much the model price changes after one calendar day if the share price and volatility stay the same. A theta of -0.05 means the option loses about 0.05 of price that day under those assumptions. Theta per year is the same idea scaled to a 365-day year, not a second risk.
+
+Long options usually have negative theta. You paid for time, and the clock reduces what is left, if nothing else changes. The decay is often gentle when expiry is far away and steeper in the final stretch, especially for options near the strike.
+
+Short options have the opposite sign. The seller gains from the clock if the share and volatility cooperate. "If" is doing a lot of work. A quiet week helps the seller. A large move can overwhelm a week of theta in an afternoon. Collecting theta is the premium you were paid, wearing a daily costume. It is not a wage.
+
+## Vega
+
+Vega estimates how much the option price changes when volatility rises by 1 percentage point, for example from 20 percent to 21 percent, with other inputs held still. A vega of 0.40 means the model price rises about 0.40 for that one-point rise.
+
+Long calls and long puts have positive vega. You own the chance of a large move, so a richer view of future movement raises the premium. Short options have negative vega. The seller is hurt when the market starts charging more for that chance.
+
+Volatility here is an input to the model, discussed as [implied volatility](/tutorials/implied-volatility) when it is backed out of a market price. Vega does not say volatility will rise. It says what the model price would do if it did.
+
+## Rho, and why the numbers move together
+
+Rho estimates how much the option price changes when the risk-free interest rate rises by 1 percentage point, for example from 5 percent to 6 percent. In the standard model, a higher rate makes calls worth more and puts worth less, all else equal. For short-dated equity options, rho is often the smallest of the Greeks. It becomes more relevant when expiry is far away or rates are moving a lot.
+
+Dividends, or a dividend yield in the model, pull the other way from rates: a higher yield tends to make calls worth less and puts worth more, because the share price is expected to drop by the cash paid out. The calculator includes a yield input for that reason.
+
+Do not stack the Greeks as if you could collect the best one and decline the others. A long option that benefits from a big move (gamma, vega) usually pays for that with theta. A short option that earns theta is short gamma and short vega, which is the large-loss side. The position is a package.
+
+## Try the numbers yourself
+
+Pick a share price, a strike, an expiry, a rate, a dividend yield, and a volatility. Change one input at a time in the [options calculator](/tools/options-calculator) and watch delta, gamma, theta, vega, and rho. Then change the share price by a large amount and compare the actual model-price change with "delta times the move." The gap is gamma, and it is the lesson: the first Greek was a local slope, not a map of the whole path.
+
+When you are ready to see how traders combine these slopes into a covered call, a protective put, or a spread, the risks of those packages are in [basic options strategies](/tutorials/basic-options-strategies).

@@ -1,0 +1,100 @@
+---
+title: "Basic options strategies and their risks"
+summary: "Covered calls, protective puts, and vertical spreads are common starting points. Each can lose money. Buyers can lose the premium, and sellers can lose far more."
+updated: "2026-12-05"
+category: options
+order: 4
+related:
+  - what-are-options
+  - options-greeks
+  - beginner-mistakes-and-red-flags
+keywords:
+  - covered call risks
+  - protective put
+  - vertical spread
+  - options strategy risks
+---
+
+A strategy is a combination of positions with a payoff you can draw. The nickname, "income" or "protection" or "defined risk," is not the payoff. The payoff is what you keep or pay at expiry, before the extra ways a live position can surprise you: fees, a wide spread, an early assignment, or one leg closed before the other.
+
+Three combinations show up in almost every beginner's list: the covered call, the protective put, and the vertical spread. Each can lose money. This page says how.
+
+The building blocks are in [what are options](/tutorials/what-are-options). How the prices bend when the share or the volatility moves is in the [Greeks](/tutorials/options-greeks) and in [implied volatility](/tutorials/implied-volatility). You can sketch a single option's model value in the [options calculator](/tools/options-calculator). The calculator prices one option. A strategy is two or more positions, and you have to understand each leg.
+
+## Start with the risk, not the nickname
+
+Sort every options position into a first question: are you paying a premium, or receiving one?
+
+If you are paying, the premium can go to zero. A long option can expire worthless. The largest loss on that long option, held by itself, is what you paid, plus fees. That is a total loss of the sum you put in. People describe it as "limited risk." Limited means capped at the premium. It does not mean small, and it does not mean unlikely.
+
+If you are receiving a premium, you have an obligation. The premium is your maximum gain on that short option, not a sample of the gain. The loss can be many times the premium. For an uncovered short call, the loss has no cap, because the share has no cap. For a short put, the loss runs as the share falls, down toward the strike times the contract size, minus the premium. Margin is the broker's way of making you prove you could pay. A margin call is a bill on the broker's schedule.
+
+Combinations change the shape. They do not repeal it. A spread that includes a short option is only as safe as your ability to keep both legs on, in a market where you can actually trade them.
+
+## Covered calls
+
+A covered call is long shares plus a short call on those shares, typically with a contract size that matches the shares. You receive the call premium. You accept a ceiling.
+
+An illustration, not a recommendation, and not a quote. You bought shares at 40. You sell a 45-strike call for a premium of 1.50 per share. Assume a contract covers 100 shares, so the premium received is 150, and you own at least 100 shares. At expiry:
+
+- The share is 30. The call expires. You keep the 150. The shares are down 10 each, a 1,000 decline on 100 shares. The premium cushions that. It does not stop it. You are still down about 850 before fees, and you still hold a share that can fall further.
+- The share is 45. The call can be exercised against you. Your shares may be sold at 45. You gained 5 per share on the stock plus the 1.50 premium. That is the win this structure was built for.
+- The share is 60. Your shares are still sold at 45. You do not receive the move from 45 to 60. The covered call traded that upside away in exchange for 1.50.
+
+"Covered" means you already own the shares you might have to deliver, so you are not forced to buy them in the open market. It does not mean the position is safe. You still have almost the full downside of the shares. The call can also be assigned early on some contract types, including around a dividend. If the shares are called away, any plan you had for those shares ends at the strike.
+
+A covered call is a stock position with a capped upside and a small cash cushion. If you would be unhappy selling at the strike, do not sell the call.
+
+## Protective puts
+
+A protective put is long shares plus a long put. You pay the put premium. In exchange, you have the right to sell the shares at the strike.
+
+Same style of illustration. Shares at 40. You buy a 35-strike put for 1.20 per share. Contract size 100, so you pay 120.
+
+- The share falls to 20. The shares are down 20 each. The put's exercise value is about 15 per share, because you can sell at 35 something worth 20. The put offsets the loss below 35. What you still lose is the fall from 40 to 35, plus the 1.20 premium, plus fees. The protection starts at the strike, and it was not free.
+- The share rises to 50. The put expires with no exercise value. You lose the 120. The shares are up, so the net result is the share gain minus the premium. You paid for insurance you did not claim.
+- The share stays near 40. You spent 120 for a right you did not use. That is the put working as a cost, which is what insurance does in a quiet period.
+
+A protective put does not remove the need to be right about the shares over time. It sets a floor under one window of time, at a price you can see before you buy it. When the window ends, the floor is gone unless you pay for another put. Repeated insurance can cost more than the losses you were worried about. That is a reason to know the premium, not a reason to skip reading it.
+
+## Vertical spreads
+
+A vertical spread is a long option and a short option of the same type, same expiry, different strikes.
+
+An illustration of a call spread. Buy a 50-strike call for 3. Sell a 55-strike call for 1. Net debit 2 per share. On a 100-share contract, you pay 200. At expiry, if both options are settled together:
+
+- The share is at or below 50. Both calls expire. You lose the 200. That is the whole debit.
+- The share is at or above 55. The long call is worth 5 more than the short call, per share. The spread is worth about 5. Your profit is about 3 per share, or 300 on the contract, before fees. The short strike is why the gain stops there.
+- The share is at 52. The long call is worth about 2 and the short call is worth about 0. You are near flat before fees.
+
+A put spread has the same idea in the other direction: the distance between the strikes, minus the net premium, caps the gain, and the net premium caps the loss, under the same "both legs held to a joint settlement" assumption.
+
+Read the assumption again. It is doing real work.
+
+- If the short leg is assigned early, you can be left with shares or with a short share position, plus the long leg still open. The tidy picture is gone until you act.
+- If you close one leg and leave the other, you no longer have a spread. A lone short option is the uncapped, or barely capped, obligation from the first section.
+- If the spread between bid and ask is wide, the price you can actually trade can be much worse than the theoretical value at expiry. A model payoff is not a fill.
+- Fees on two legs are part of the debit. A small theoretical edge can be smaller than the costs.
+
+People call these "defined risk" because the maximum loss is the net debit when the spread is entered for a debit and held as a spread. Defined means you can write the number down. It does not mean the trade is mild, and it does not survive dismantling the spread.
+
+A credit spread reverses the cash flow: you receive a net premium, your maximum gain is that premium, and your maximum loss is the distance between the strikes minus the premium, again only while the spread stays intact. The loss is larger than the cash you received. Margin applies. "I only risked the credit" is the wrong sentence. The credit is the most you can make.
+
+## Losses that outrun the premium
+
+Put the uncomfortable cases in one place, because the nicknames tend to bury them.
+
+- A long call or long put can expire worthless. The buyer loses the full premium.
+- A short uncovered call can lose more than any premium will cover, without a cap, if the share rises.
+- A short put can force you to buy shares at the strike in a falling market. The loss can approach the full strike value, minus the premium.
+- A covered call still loses money when the shares fall by more than the premium.
+- A protective put loses the premium whenever the share does not fall through the strike, and only limits losses below that strike after the premium is counted.
+- A spread's advertised maximum loss assumes you still hold the spread. One leg, a bad fill, or an assignment can make the loss larger. Pin risk, the share closing exactly at a strike, can make exercise uncertain.
+
+Position size is the rest of the risk. One contract can refer to 100 shares. A premium that looks like pocket money is a position in a much larger block. Measure the strategy against the shares it refers to, and against the cash you could be asked to post, not against the premium alone. [Diversification and position sizing](/tutorials/diversification-and-position-sizing) is the same idea outside options. Inside options it is stricter, because the obligation can exceed the cash that changed hands on day one.
+
+## Before you place any of these
+
+Be able to state, without the nickname, the largest loss, the largest gain, and what has to be true at expiry for each. Then read the live bid and ask on every leg, not just the midpoint a screen may show. Then read the broker's margin and exercise rules. If any of those three is a blank, you are not placing a strategy. You are hoping the nickname is enough.
+
+If the urge to place it arrived as a tip with a deadline, treat that as its own risk. The pattern is in [beginner mistakes and red flags](/tutorials/beginner-mistakes-and-red-flags).

@@ -1,0 +1,68 @@
+---
+title: "What are options"
+summary: "An option is a contract with a strike, an expiry, and a premium. Call and put buyers can lose the full premium. Sellers can lose much more."
+updated: "2026-12-05"
+category: options
+order: 1
+related:
+  - options-greeks
+  - implied-volatility
+  - basic-options-strategies
+keywords:
+  - what are options
+  - call and put options
+  - strike price
+  - option premium
+---
+
+An option is a contract between a buyer and a seller about a share, an index, or another underlying. The buyer pays a price, called the premium, for a right. The right is to buy or to sell at a fixed price, the strike, on or before a fixed date, the expiry. The buyer does not have to use the right. The seller does have to honor it if the buyer does.
+
+That last sentence is the whole risk difference. Buyers can lose the premium they paid, and that loss can be the entire amount. Sellers receive the premium and can lose far more than they received. Read both sides before you remember only the exciting one.
+
+Options are also different from the shares underneath them. A share can be held for years. A listed option expires. When it expires with no value, it is gone.
+
+## The contract, not the stock
+
+The option's value is derived from the underlying, which is why options are called derivatives. If the share price, the time left, or the market's view of future movement changes, the option price changes, often by a different amount than the share.
+
+In many listed equity markets, one standard contract covers 100 shares. That convention is common and it is not universal. After a split or another corporate action, the number can change. Always read the contract size on the order. A premium quoted as 2 per share is a payment of 2 times the contract size. If the size is 100, the buyer pays 200, before fees, for that one contract. The quote looks small. The bill is the quote times the multiplier.
+
+Employee stock options, the kind an employer grants as pay, use some of the same words and are not the same product. You usually cannot sell them to someone else, they come with employment rules, and they are not the listed contracts this page describes. If a screen is showing a chain of strikes and expiries, you are looking at listed options.
+
+## Calls and puts
+
+A call is the right to buy the underlying at the strike. The buyer of a call generally wants the underlying to rise above the strike by more than the premium, before costs.
+
+A put is the right to sell the underlying at the strike. The buyer of a put generally wants the underlying to fall below the strike by more than the premium.
+
+An illustration, with a contract size of 100 assumed only for the arithmetic: a 50-strike call, premium 2. The buyer pays 200. At expiry, if the share is 60, the right to buy at 50 is worth about 10 per share, or 1,000 on the contract, before you subtract the 200 premium and any fees. If the share is 50 or below, the right to buy at 50 has no exercise value. The call expires and the 200 is lost.
+
+A 50-strike put, premium 2, has exercise value when the share is below 50. At a share price of 40, the right to sell at 50 is worth about 10 per share. At 50 or above, that put expires with no exercise value, and the buyer loses the premium.
+
+These end-of-life pictures leave out something important: before expiry, the option can be worth more than its exercise value, because time remains and the share can still move. You can often sell the option instead of exercising it. Selling closes the position. Exercising uses the right and, for a physical contract, leads to a share trade.
+
+## Strike, expiry, and premium
+
+The strike is the fixed price in the contract. It does not move. The share price moves around it.
+
+Expiry is the last moment the contract exists. Some contracts can be exercised only at expiry. Others can be exercised earlier. Which one you have is a term of the contract, not a guess you should make from the ticker. Early exercise is less common than new traders expect, and it can still happen to a seller, particularly around dividends for some calls. If you are the seller, "I planned to close it next week" is not a promise the buyer has to honor.
+
+The premium is the option's price. The buyer pays it. The seller receives it. It is not a deposit you get back. If the option expires unused, the buyer does not recover the premium. The seller keeps it, and may still have had to post margin, which is collateral the broker requires, while the position was open.
+
+## Buyers and sellers do not share the same risk
+
+For a standard long call or long put, the buyer's largest loss is the premium, plus fees. If the option finishes out of the money, it expires and the premium is lost. That is the contract working as written, not a rare technicality.
+
+The seller's largest loss is not the premium. A seller of a call who does not already own the shares may have to buy them at the market and deliver them at the strike. There is no ceiling on the share price, so there is no ceiling on that loss. A seller of a put may have to buy the shares at the strike even if the market price is far lower, down to a total loss of the strike value if the share goes to zero, reduced only by the premium received.
+
+Brokers therefore require margin from sellers, and they can demand more of it if the position moves against the seller. If the seller cannot pay, the broker can close the position.
+
+"Selling options for income" describes the premium coming in. It hides the obligation going out. The income is the payment for taking the risk the buyer did not want.
+
+## Moneyness, in one paragraph
+
+Traders describe where the share sits relative to the strike. A call is in the money when the share is above the strike, and a put is in the money when the share is below it. At the strike, the option is at the money. On the other side, it is out of the money. An out-of-the-money option can still have a price before expiry, because the share might cross the strike in time. At expiry, out of the money means no exercise value.
+
+## Where to go next
+
+The premium changes when the share, the clock, volatility, or interest rates change. Those sensitivities are the [Greeks](/tutorials/options-greeks). The volatility piece has its own name, [implied volatility](/tutorials/implied-volatility). Combining options with shares, or with each other, is [basic options strategies and their risks](/tutorials/basic-options-strategies). None of those pages makes the seller's loss small. They explain it.

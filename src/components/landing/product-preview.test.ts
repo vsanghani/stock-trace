@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest"
 
 import { AAPL_SAMPLE_NOTE } from "@/components/landing/aapl-snapshot"
 import { ProductPreview } from "@/components/landing/product-preview"
-import { publicNavLinks } from "@/components/navbar"
+import { APP_LINKS, publicNavLinks } from "@/components/navbar"
 
 describe("AAPL landing preview", () => {
     it("shows the 1 December 2026 close, not a placeholder", () => {
@@ -31,9 +31,10 @@ describe("public navbar", () => {
         const about = publicNavLinks("/about")
         const blog = publicNavLinks("/blog")
         const privacy = publicNavLinks("/privacy")
+        const tutorials = publicNavLinks("/tutorials/what-is-a-stock")
 
-        expect(home).toEqual(["Features", "How it works", "Preview", "FAQ", "Calculator", "About", "Blog"])
-        for (const links of [about, blog, privacy]) {
+        expect(home).toEqual(["Features", "How it works", "Preview", "FAQ", "Calculator", "About", "Blog", "Tutorials"])
+        for (const links of [about, blog, privacy, tutorials]) {
             expect(links.map((link) => link.label)).toEqual(home)
             expect(links.map((link) => link.href)).toEqual([
                 "/#features",
@@ -43,6 +44,7 @@ describe("public navbar", () => {
                 "/tools/options-calculator",
                 "/about",
                 "/blog",
+                "/tutorials",
             ])
         }
         expect(publicNavLinks("/").map((link) => link.href)).toEqual([
@@ -53,6 +55,9 @@ describe("public navbar", () => {
             "/tools/options-calculator",
             "/about",
             "/blog",
+            "/tutorials",
         ])
+        expect(APP_LINKS.map((link) => link.href)).toContain("/tutorials")
+        expect(APP_LINKS.find((link) => link.href === "/tutorials")?.label).toBe("Tutorials")
     })
 })

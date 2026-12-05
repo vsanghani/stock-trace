@@ -19,9 +19,10 @@ const EXPERIMENTS = [
 ]
 
 /** Links that require a session — hidden from visitors, who would only be bounced to sign-in. */
-const APP_LINKS = [
+export const APP_LINKS = [
     { href: "/dashboard", label: "Dashboard" },
     { href: "/blog", label: "Blog" },
+    { href: "/tutorials", label: "Tutorials" },
     { href: "/pnl-calculator", label: "PnL Calculator" },
     { href: "/options", label: "Options" },
     { href: "/valuation", label: "Valuation" },
@@ -37,6 +38,7 @@ const LANDING_LINKS = [
     { href: "/tools/options-calculator", label: "Calculator" },
     { href: "/about", label: "About" },
     { href: "/blog", label: "Blog" },
+    { href: "/tutorials", label: "Tutorials" },
 ] as const
 
 export function publicNavLinks(pathname: string) {
@@ -174,7 +176,11 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
     const linkClass = "text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
 
     return (
-        <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-40 h-16 px-6 flex items-center justify-between bg-background/80 backdrop-blur-md border-b border-border transition-all duration-300">
+        <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-40">
+            {/* Blur stays on the bar only. A backdrop-filter on the nav would
+                become the containing block for the fixed mobile menu and trap it
+                in the 4rem bar, where the links cannot be tapped. */}
+            <div className="relative z-50 flex h-16 items-center justify-between border-b border-border bg-background/80 px-6 backdrop-blur-md">
             <Link href={isSignedIn ? "/dashboard" : "/"} className="z-50">
                 <div className="font-bold text-xl tracking-tighter px-3 py-1 rounded-lg border border-transparent hover:border-border/50 transition-colors">
                     {SITE_NAME}
@@ -182,7 +188,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center gap-3 xl:gap-4">
+            <div className="hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4">
                 {links.map((link) => (
                     <NavItem
                         key={link.href}
@@ -260,6 +266,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
                 >
                     {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                 </button>
+            </div>
             </div>
 
             {/* Mobile Menu Overlay */}

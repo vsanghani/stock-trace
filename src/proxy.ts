@@ -12,6 +12,7 @@ import { clerkConfigured } from "@/lib/env";
 const isPublicRoute = createRouteMatcher([
   "/",
   "/blog(.*)",
+  "/tutorials(.*)",
   "/about",
   "/company",
   "/privacy",
