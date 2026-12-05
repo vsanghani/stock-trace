@@ -1,0 +1,79 @@
+---
+title: "Market orders and limit orders"
+summary: "A market order takes the best price available now. A limit order trades only at your price or better, and it may not trade. The spread decides a lot."
+updated: "2026-12-05"
+category: getting-started
+order: 3
+related:
+  - how-to-buy-your-first-stock
+  - reading-a-stock-quote
+  - what-is-a-stock
+keywords:
+  - market order vs limit order
+  - bid ask spread
+  - stock order types
+  - limit price
+---
+
+Every buy or sell starts as an order. The order type is your instruction about price. Two instructions cover most first trades: take the price the market is offering now, or name the price you are willing to accept and wait.
+
+Brokers and exchanges do not all use the same extra order types, and the same word can behave slightly differently from one venue to the next. Read the description on the ticket you are using. The ideas below are the common ones.
+
+## The bid, the ask, and the spread
+
+A quote has two sides. The bid is the highest price a buyer is currently willing to pay. The ask, also called the offer, is the lowest price a seller is currently willing to accept. The spread is the gap between them.
+
+An illustration, not a live quote: bid 20.00, ask 20.10. The spread is 0.10. A buyer who wants to trade immediately pays about 20.10. A seller who wants to trade immediately receives about 20.00. The 0.10 is a real cost of crossing the market, even when the commission is zero.
+
+Spreads are often tight on heavily traded shares and wide on shares that rarely trade. A wide spread means the "last price" on the screen can be a poor guide to the price you will actually get.
+
+## Market orders
+
+A market order says: trade this quantity at the best price available now. It is built for speed. It does not name a price.
+
+That is comfortable when the spread is tight, the share trades all day, and you are dealing in a size the market can absorb. It is a poor fit when the spread is wide, when the share is thinly traded, or when a news release has just made prices jump. In a fast market the next trade can be far from the last price you saw. A market order accepts that.
+
+A market order can also fill in more than one piece, at more than one price, if your quantity is larger than the shares offered at the first price. The average price is then what matters, and it can be worse than the first price on the screen.
+
+Use a market order when getting the trade done matters more than the exact price, and when you have looked at the spread first.
+
+## Limit orders
+
+A limit order names a price. A buy limit is the most you will pay. A sell limit is the least you will accept. The order can trade at that price or at a better one. It cannot trade at a worse one.
+
+In the illustration above, a buy limit at 20.00 will not pay the 20.10 ask. It waits for a seller at 20.00 or lower. That wait can end with a full fill, a partial fill, or no fill at all. If you need the shares today, a limit that sits away from the ask may simply expire.
+
+A limit order is how you refuse a bad price. The tradeoff is uncertainty about whether you will own the shares. For a long-term purchase, missing a fill by a small amount is often cheaper than paying through a wide spread. For a share you have decided you must hold before an event, a limit that cannot fill is its own problem. Decide which risk you are taking before you choose the type.
+
+You can usually set how long a limit stays open. A day order ends with that session. An order left open longer can fill at a moment you are not watching, at a price you named when the situation was different. Check open orders if you use anything other than a day order.
+
+## When the two behave very differently
+
+The last price and the price you receive are close when the spread is a few ticks and your order is small relative to recent volume. They pull apart in cases like these:
+
+- The share trades a few times a day. The ask may be far above the last sale.
+- Trading has just opened, or a halt has just ended. Prices can move through a market order.
+- You are buying many more shares than the current ask is offering. The rest of the order walks up to higher prices.
+- The market is closed. Some brokers accept the order and send it when trading resumes. The open can gap past the price you remember.
+
+If you cannot see a bid and an ask, you do not yet know what a market order will cost. Wait for a quote, or use a limit.
+
+## Other order types, briefly
+
+A stop order waits until a trigger price is reached, then typically becomes a market order. Touching the trigger does not lock in the trigger price. In a gap, the fill can be much worse. A stop-limit adds a limit after the trigger, so it can fail to fill even after the trigger prints.
+
+Those tools are for people who already understand the market order hiding inside them. They are easy to set and easy to misunderstand. Names, triggers, and hours vary by broker. The order ticket's own help text is the definition that applies to your account.
+
+Partial fills are normal. An order for 100 shares can trade 40 now and leave 60 working. Know whether a partial fill is acceptable before you send a large limit.
+
+## A worked illustration
+
+Same made-up quote: bid 20.00, ask 20.10, last sale 20.05. You want 10 shares.
+
+- A market buy lifts the ask and pays about 20.10, if that ask is still there and is large enough. Cost about 201, before fees.
+- A buy limit at 20.10 is willing to pay the current ask. It often behaves like a market buy in a calm moment, and it refuses to pay more than 20.10 if the ask jumps while the order is sent.
+- A buy limit at 20.00 joins the bid. You might buy at 20.00. You might buy nothing.
+
+None of these is the "correct" order in the abstract. The market order pays for certainty of a fill. The limit at the bid pays for a price and may wait forever. The limit at the ask is a middle path in this illustration: a cap, set at the price you can see.
+
+The same choice appears, with larger consequences, in options, where spreads are often wider than in heavily traded shares. The order type is part of [how to buy your first stock](/playbook/how-to-buy-your-first-stock), and the numbers on the quote are explained in [how to read a stock quote](/playbook/reading-a-stock-quote).

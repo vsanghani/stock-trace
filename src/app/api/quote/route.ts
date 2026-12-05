@@ -23,11 +23,21 @@ export async function GET(request: Request) {
             return NextResponse.json({ error: `No price for ${ticker.toUpperCase()}` }, { status: 404 })
         }
 
+        const printedAt = quote.regularMarketTime
+        const asOf =
+            printedAt instanceof Date
+                ? printedAt.toISOString()
+                : typeof printedAt === "number" || typeof printedAt === "string"
+                  ? new Date(printedAt).toISOString()
+                  : null
+
         return NextResponse.json({
             symbol: quote.symbol ?? ticker.toUpperCase(),
             name: quote.shortName || quote.longName || ticker.toUpperCase(),
             price,
             currency: quote.currency || "USD",
+            asOf: asOf && !Number.isNaN(new Date(asOf).getTime()) ? asOf : null,
+            timeZone: quote.exchangeTimezoneName || "UTC",
         })
     } catch (error) {
         console.error(`Spot lookup failed for ${ticker}:`, error)
