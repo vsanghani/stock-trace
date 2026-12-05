@@ -17,7 +17,7 @@ const COLUMNS = [
             { href: "/about", label: "About us" },
             { href: "/company", label: "Company" },
             { href: "/blog", label: "Blog" },
-            { href: "/tutorials", label: "Tutorials" },
+            { href: "/playbook", label: "Playbook" },
         ],
     },
     {

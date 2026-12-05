@@ -22,7 +22,7 @@ const EXPERIMENTS = [
 export const APP_LINKS = [
     { href: "/dashboard", label: "Dashboard" },
     { href: "/blog", label: "Blog" },
-    { href: "/tutorials", label: "Tutorials" },
+    { href: "/playbook", label: "Playbook" },
     { href: "/pnl-calculator", label: "PnL Calculator" },
     { href: "/options", label: "Options" },
     { href: "/valuation", label: "Valuation" },
@@ -38,7 +38,7 @@ const LANDING_LINKS = [
     { href: "/tools/options-calculator", label: "Calculator" },
     { href: "/about", label: "About" },
     { href: "/blog", label: "Blog" },
-    { href: "/tutorials", label: "Tutorials" },
+    { href: "/playbook", label: "Playbook" },
 ] as const
 
 export function publicNavLinks(pathname: string) {

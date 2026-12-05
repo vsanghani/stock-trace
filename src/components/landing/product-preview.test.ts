@@ -31,10 +31,10 @@ describe("public navbar", () => {
         const about = publicNavLinks("/about")
         const blog = publicNavLinks("/blog")
         const privacy = publicNavLinks("/privacy")
-        const tutorials = publicNavLinks("/tutorials/what-is-a-stock")
+        const guides = publicNavLinks("/playbook/what-is-a-stock")
 
-        expect(home).toEqual(["Features", "How it works", "Preview", "FAQ", "Calculator", "About", "Blog", "Tutorials"])
-        for (const links of [about, blog, privacy, tutorials]) {
+        expect(home).toEqual(["Features", "How it works", "Preview", "FAQ", "Calculator", "About", "Blog", "Playbook"])
+        for (const links of [about, blog, privacy, guides]) {
             expect(links.map((link) => link.label)).toEqual(home)
             expect(links.map((link) => link.href)).toEqual([
                 "/#features",
@@ -44,7 +44,7 @@ describe("public navbar", () => {
                 "/tools/options-calculator",
                 "/about",
                 "/blog",
-                "/tutorials",
+                "/playbook",
             ])
         }
         expect(publicNavLinks("/").map((link) => link.href)).toEqual([
@@ -55,9 +55,9 @@ describe("public navbar", () => {
             "/tools/options-calculator",
             "/about",
             "/blog",
-            "/tutorials",
+            "/playbook",
         ])
-        expect(APP_LINKS.map((link) => link.href)).toContain("/tutorials")
-        expect(APP_LINKS.find((link) => link.href === "/tutorials")?.label).toBe("Tutorials")
+        expect(APP_LINKS.map((link) => link.href)).toContain("/playbook")
+        expect(APP_LINKS.find((link) => link.href === "/playbook")?.label).toBe("Playbook")
     })
 })

@@ -1,6 +1,6 @@
-import type { TutorialHeading } from "@/lib/tutorials"
+import type { GuideHeading } from "@/lib/playbook"
 
-function HeadingLinks({ headings }: { headings: TutorialHeading[] }) {
+function HeadingLinks({ headings }: { headings: GuideHeading[] }) {
     return (
         <ol className="space-y-1.5">
             {headings.map((heading) => (
@@ -17,7 +17,7 @@ function HeadingLinks({ headings }: { headings: TutorialHeading[] }) {
     )
 }
 
-export function TableOfContents({ headings }: { headings: TutorialHeading[] }) {
+export function TableOfContents({ headings }: { headings: GuideHeading[] }) {
     return (
         <>
             <nav aria-label="On this page" className="lg:hidden">

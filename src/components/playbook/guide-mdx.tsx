@@ -3,7 +3,7 @@ import type { ComponentProps } from "react"
 
 type AnchorProps = ComponentProps<"a">
 
-export function TutorialAnchor({ href, children, className }: AnchorProps) {
+export function GuideAnchor({ href, children, className }: AnchorProps) {
     if (typeof href === "string" && href.startsWith("/")) {
         return (
             <Link href={href} className={className}>
@@ -24,6 +24,6 @@ export function TutorialAnchor({ href, children, className }: AnchorProps) {
     )
 }
 
-export const tutorialMdxComponents = {
-    a: TutorialAnchor,
+export const guideMdxComponents = {
+    a: GuideAnchor,
 }

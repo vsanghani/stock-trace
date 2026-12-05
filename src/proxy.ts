@@ -2,6 +2,7 @@ import { clerkMiddleware, createRouteMatcher } from "@clerk/nextjs/server";
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
 
 import { clerkConfigured } from "@/lib/env";
+import { playbookRedirectPath } from "@/lib/playbook-redirects";
 
 /**
  * Everything not listed here requires a signed-in user.
@@ -12,7 +13,7 @@ import { clerkConfigured } from "@/lib/env";
 const isPublicRoute = createRouteMatcher([
   "/",
   "/blog(.*)",
-  "/tutorials(.*)",
+  "/playbook(.*)",
   "/about",
   "/company",
   "/privacy",
@@ -56,6 +57,14 @@ function withNoindex(response: NextResponse) {
  * The research view used to live at `/?ticker=`. Keep those links working
  * here so the landing page itself can be statically prerendered.
  */
+function redirectLegacyPlaybook(request: NextRequest): NextResponse | null {
+  const destination = playbookRedirectPath(request.nextUrl.pathname);
+  if (!destination) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = destination;
+  return NextResponse.redirect(url, 308);
+}
+
 function redirectLegacyTicker(request: NextRequest): NextResponse | null {
   const ticker = request.nextUrl.searchParams.get("ticker");
   if (request.nextUrl.pathname !== "/" || !ticker) return null;
@@ -72,7 +81,7 @@ function redirectLegacyTicker(request: NextRequest): NextResponse | null {
  * Public pages pass through. Protected routes fail closed.
  */
 function proxyWithoutClerk(request: NextRequest): NextResponse {
-  const redirected = redirectLegacyTicker(request);
+  const redirected = redirectLegacyTicker(request) ?? redirectLegacyPlaybook(request);
   if (redirected) return redirected;
 
   if (isPublicRoute(request)) {
@@ -95,7 +104,7 @@ function proxyWithoutClerk(request: NextRequest): NextResponse {
 }
 
 const clerkProxy = clerkMiddleware(async (auth, request) => {
-  const redirected = redirectLegacyTicker(request);
+  const redirected = redirectLegacyTicker(request) ?? redirectLegacyPlaybook(request);
   if (redirected) return redirected;
 
   if (isPublicRoute(request)) {

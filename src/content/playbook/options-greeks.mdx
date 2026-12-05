@@ -19,7 +19,7 @@ Greeks are a vocabulary for "what would the option price do if one input moved a
 
 The model behind the calculator on this site is Black-Scholes. Like any model, it simplifies the market. It holds the other inputs constant while it measures one of them, and it does not know the next trade. Use the Greeks to see which risk you are taking. Do not use them as a forecast of profit.
 
-If the words call, put, strike, expiry, and premium are still new, read [what are options](/tutorials/what-are-options) first. The rest of this page assumes those.
+If the words call, put, strike, expiry, and premium are still new, read [what are options](/playbook/what-are-options) first. The rest of this page assumes those.
 
 ## What a Greek is
 
@@ -59,7 +59,7 @@ Vega estimates how much the option price changes when volatility rises by 1 perc
 
 Long calls and long puts have positive vega. You own the chance of a large move, so a richer view of future movement raises the premium. Short options have negative vega. The seller is hurt when the market starts charging more for that chance.
 
-Volatility here is an input to the model, discussed as [implied volatility](/tutorials/implied-volatility) when it is backed out of a market price. Vega does not say volatility will rise. It says what the model price would do if it did.
+Volatility here is an input to the model, discussed as [implied volatility](/playbook/implied-volatility) when it is backed out of a market price. Vega does not say volatility will rise. It says what the model price would do if it did.
 
 ## Rho, and why the numbers move together
 
@@ -71,6 +71,6 @@ Do not stack the Greeks as if you could collect the best one and decline the oth
 
 ## Try the numbers yourself
 
-Pick a share price, a strike, an expiry, a rate, a dividend yield, and a volatility. Change one input at a time in the [options calculator](/tools/options-calculator) and watch delta, gamma, theta, vega, and rho. Then change the share price by a large amount and compare the actual model-price change with "delta times the move." The gap is gamma, and it is the lesson: the first Greek was a local slope, not a map of the whole path.
+Pick a share price, a strike, an expiry, a rate, a dividend yield, and a volatility. Change one input at a time in the [options calculator](/tools/options-calculator) and watch delta, gamma, theta, vega, and rho. Then change the share price by a large amount and compare the actual model-price change with "delta times the move." The gap is gamma. The first Greek was a local slope, not a map of the whole path.
 
-When you are ready to see how traders combine these slopes into a covered call, a protective put, or a spread, the risks of those packages are in [basic options strategies](/tutorials/basic-options-strategies).
+When you are ready to see how traders combine these slopes into a covered call, a protective put, or a spread, the risks of those packages are in [basic options strategies](/playbook/basic-options-strategies).
