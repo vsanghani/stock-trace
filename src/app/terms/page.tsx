@@ -62,8 +62,12 @@ export default function TermsPage() {
                 through SnapTrade (Passiv Inc., Canada) and stored by {SITE_NAME}{" "}
                 in Neon Postgres on AWS ap-southeast-2 (Sydney). Following does
                 not use Clerk, does not place trades, and does not hold funds.
-                You can disconnect a brokerage and ask for that brokerage data to
-                be deleted, as described on the Following pages and in the{" "}
+                You can disconnect a brokerage or delete brokerage data on the
+                Following data page. Disconnecting stops Following from reading
+                the account. It does not by itself remove holdings already
+                published to people who follow you. Those stay visible until you
+                delete the brokerage data, or until you ask at [CONTACT EMAIL].
+                How we handle that information is described in the{" "}
                 <Link href="/privacy">privacy policy</Link>, which forms part of
                 these terms.
             </p>

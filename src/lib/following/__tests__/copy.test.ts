@@ -119,9 +119,9 @@ describe("following text", () => {
 
     it("ties each consent version to a hash of its text", () => {
         expect(CONSENT_VERSIONS).toEqual({
-            snaptrade_terms: "2026-12-08-1",
+            snaptrade_terms: "2026-12-08-2",
             tester: "2026-12-08-1",
-            leader: "2026-12-08-1",
+            leader: "2026-12-08-2",
         })
         expect({
             snaptrade_terms: consentTextHash("snaptrade_terms"),
@@ -132,7 +132,7 @@ describe("following text", () => {
 })
 
 const PINNED_CONSENT_HASHES = {
-    snaptrade_terms: "0f76c80019027ce6240bf0820513702243fa62c2eaed92e9174387b28d0ee70f",
+    snaptrade_terms: "d8a84ac5f09ff9ff42217a0de359e64c33f2db8e13f1018e7ca9c2e35e78588e",
     tester: "5a2a7bb3f10803ddfa8b4e383a1db2e2a905642137d73f6ecc1675690447660a",
-    leader: "96af704fc0c45c5633af6cbd3d19e45e7aef7b6ad6641169a773f7fa469801d0",
+    leader: "51e06063d1074a27477685eace3f937f983025ecea67bb76e148075d9c888da4",
 }

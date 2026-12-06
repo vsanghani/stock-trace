@@ -56,7 +56,8 @@ export default function PrivacyPage() {
                 Broker-sourced position quantities, and the Plutox prices used to
                 turn them into percentage weights, are stored in Neon Postgres on
                 AWS ap-southeast-2 (Sydney). The application is hosted on Vercel.
-                Dollar balances and brokerage login details are not stored for
+                Vercel may process information outside Australia, including in the
+                United States. Dollar balances and brokerage login details are not stored for
                 display. Holdings are shown to other invited testers only after
                 you agree, and only once a snapshot is at least 24 hours old.
             </p>
@@ -72,8 +73,10 @@ export default function PrivacyPage() {
             <h2>Cookies and similar technology</h2>
             <p>
                 We use cookies and similar storage that Clerk needs to create and
-                maintain a session, plus your theme preference in the browser. We
-                do not run a separate advertising cookie program on {SITE_NAME}.
+                maintain a session for the research app, plus your theme preference
+                in the browser. Following uses an httpOnly session cookie named
+                plutox_following to keep an invited tester signed in. We do not run
+                a separate advertising cookie program on {SITE_NAME}.
             </p>
 
             <h2>How we use information</h2>
@@ -100,7 +103,7 @@ export default function PrivacyPage() {
                     OpenRouter, Alpha Vantage and Financial Modeling Prep) when those
                     integrations are enabled
                 </li>
-                <li>Our hosting provider, to serve the application</li>
+                <li>Vercel, to host the application, which may process information outside Australia, including in the United States.</li>
             </ul>
             <p>
                 Those parties process data under their own terms. Market data they
@@ -111,22 +114,31 @@ export default function PrivacyPage() {
             <p>
                 Account records last for as long as your account remains open.
                 Browser-stored tools last until you clear site data or remove them
-                in the product. Server logs are kept only as long as needed to
-                operate and secure the service.
+                in the product. Following brokerage records are kept for the preview
+                unless the tester deletes them or access ends, subject to records
+                Plutox must keep by law. Server logs are kept only as long as needed
+                to operate and secure the service.
             </p>
 
             <h2>Your choices</h2>
             <p>
                 You can close your account through the account menu, clear local
                 tool data in your browser, and request access or deletion of
-                account information. Where a data-protection law gives you further
-                rights, we will honour a valid request.
+                account information. Invited Following testers can disconnect a
+                brokerage or delete brokerage data on the Following data page.
+                They can also ask at [CONTACT EMAIL] once that address exists.
+                Disconnecting a brokerage stops Following from reading the account.
+                Already published holdings stay visible until the tester deletes
+                the brokerage data or Plutox actions a request. Where a
+                data-protection law gives you further rights, we will honour a
+                valid request.
             </p>
 
             <h2>Children</h2>
             <p>
                 {SITE_NAME} is not directed at children under 16, and we do not
-                knowingly collect personal information from them.
+                knowingly collect personal information from them. Invited testers
+                for Following must be 18 or older.
             </p>
 
             <h2>Changes</h2>
