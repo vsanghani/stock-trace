@@ -112,6 +112,41 @@ Variables prefixed `NEXT_PUBLIC_` are inlined into the client bundle and are vis
 the site. Never give a secret that prefix. Without `OPENROUTER_API_KEY` and `ALPHA_VANTAGE_API_KEY`,
 sentiment analysis and forecast assumptions fall back to sample data rather than failing.
 
+### Following
+
+Following is a separate, invite-only preview. It stays hidden until `COPY_TRADING_ENABLED` is
+`1`, `true`, or `yes`. Access is an email allowlist (`COPY_TRADING_ALLOWLIST`, 5 people at most).
+There is no public sign-up.
+
+Sign-in uses SnapTrade OpenID Connect. SnapTrade is an OIDC provider
+(`https://api.snaptrade.com/.well-known/openid-configuration`, issuer `https://api.snaptrade.com`).
+The grant asks for `openid profile email read` only. SnapTrade requires `read` on every
+authorization, and this app never asks for `trade`. A brokerage link uses the Connection Portal
+with `connectionType=read`. The verified `sub` becomes the local user. The session is an httpOnly
+cookie whose id is stored in Postgres, so the identity source can be replaced later.
+`SNAPTRADE_CLIENT_ID` is the OAuth client id. `SNAPTRADE_CONSUMER_KEY` holds the OAuth client
+secret (the value SnapTrade shows once). With `SNAPTRADE_MOCK=1` the same screens run on fixture
+data and do not call SnapTrade.
+
+Holdings quantities are broker-sourced. Weights multiply those quantities by Plutox prices from
+Yahoo (the same source as `/api/quote`), captured when the daily snapshot is taken. Brokerage
+prices are not stored for display. A page or job only receives a snapshot once it is at least 24
+hours old, and the page shows that as at time. Equities and ETFs at or above
+`FOLLOWING_MIN_AVG_DOLLAR_VOLUME` (default 1,000,000) are included. Alerts are sentences loaded
+when someone opens the alerts page. Nothing is emailed or pushed.
+
+People agree with an unticked checkbox and a separate "Agree and continue" button. The proof
+(user, version, timestamp) is stored for brokerage access, tester access, and showing holdings
+to followers.
+
+Set `DATABASE_URL` to the Neon pooled connection string. Apply `drizzle/0000_following.sql` with
+`npm run db:migrate`. Use `DATABASE_URL_UNPOOLED` (no `-pooler` host) for that command when you
+have it. Without `DATABASE_URL`, mock mode keeps data in process memory only.
+`CRON_SECRET` protects `GET /api/cron/following-sync` (daily 22:15 UTC). Vercel sends
+`Authorization: Bearer <CRON_SECRET>`.
+
+Every sentence the preview shows is listed in `docs/following-copy.md`.
+
 ---
 
 ## Routes & Access Control

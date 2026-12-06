@@ -154,11 +154,32 @@ function AccountMenu() {
     )
 }
 
-function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
+function NavbarContent({
+    isSignedIn,
+    followingLink,
+}: {
+    isSignedIn: boolean
+    followingLink: { href: string; label: string } | null
+}) {
     const [isOpen, setIsOpen] = React.useState(false)
     const [experimentsOpen, setExperimentsOpen] = React.useState(false)
     const [mobileExperimentsOpen, setMobileExperimentsOpen] = React.useState(false)
+    const [liveFollowingLink, setLiveFollowingLink] = React.useState(followingLink)
     const experimentsRef = React.useRef<HTMLDivElement>(null)
+
+    React.useEffect(() => {
+        let cancelled = false
+        fetch("/api/following/nav")
+            .then((response) => (response.ok ? response.json() : null))
+            .then((body: { link?: { href: string; label: string } | null } | null) => {
+                if (cancelled || !body) return
+                setLiveFollowingLink(body.link ?? null)
+            })
+            .catch(() => undefined)
+        return () => {
+            cancelled = true
+        }
+    }, [])
 
     // Close dropdown when clicking outside
     React.useEffect(() => {
@@ -173,6 +194,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
 
     const pathname = usePathname()
     const links = isSignedIn ? APP_LINKS : publicNavLinks(pathname)
+    const navLinks = liveFollowingLink ? [...links, liveFollowingLink] : links
     const linkClass = "text-sm font-medium text-muted-foreground hover:text-foreground transition-colors whitespace-nowrap"
 
     return (
@@ -189,7 +211,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-2 lg:gap-3 xl:gap-4">
-                {links.map((link) => (
+                {navLinks.map((link) => (
                     <NavItem
                         key={link.href}
                         href={link.href}
@@ -280,7 +302,7 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
                         className="fixed inset-0 top-0 left-0 right-0 bottom-0 bg-background z-40 flex flex-col pt-24 px-6 pb-8 md:hidden overflow-y-auto"
                     >
                         <div className="flex flex-col space-y-4">
-                            {links.map((link) => (
+                            {navLinks.map((link) => (
                                 <NavItem
                                     key={link.href}
                                     href={link.href}
@@ -351,14 +373,14 @@ function NavbarContent({ isSignedIn }: { isSignedIn: boolean }) {
     )
 }
 
-function NavbarWithClerk() {
+function NavbarWithClerk({ followingLink }: { followingLink: { href: string; label: string } | null }) {
     const { isSignedIn } = useAuth()
-    return <NavbarContent isSignedIn={Boolean(isSignedIn)} />
+    return <NavbarContent isSignedIn={Boolean(isSignedIn)} followingLink={followingLink} />
 }
 
-export function Navbar() {
+export function Navbar({ followingLink = null }: { followingLink?: { href: string; label: string } | null }) {
     if (!process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY?.trim()) {
-        return <NavbarContent isSignedIn={false} />
+        return <NavbarContent isSignedIn={false} followingLink={followingLink} />
     }
-    return <NavbarWithClerk />
+    return <NavbarWithClerk followingLink={followingLink} />
 }
