@@ -8,6 +8,7 @@ import * as schema from "@/db/schema"
 import { PUBLISH_DELAY_MS } from "@/lib/following/config"
 import { STRINGS } from "@/lib/following/copy"
 import type { StoredChange, StoredPosition, StoredSnapshot } from "@/lib/following/publish"
+import { openToken, sealToken } from "@/lib/following/token-crypto"
 import { FollowingStorageError, type ChangeWrite, type Connection, type Consent, type FollowingStore, type Grant, type OAuthAttempt, type Session, type SnapshotWrite, type SyncRun, type User } from "@/lib/following/types"
 
 function iso(value: Date | null): string | null {
@@ -174,13 +175,15 @@ export class NeonFollowingStore implements FollowingStore {
     }
 
     async saveGrant(grant: Grant): Promise<void> {
+        const accessToken = sealToken(grant.accessToken)
+        const refreshToken = sealToken(grant.refreshToken)
         await this.run(async () => {
             await this.db
                 .insert(schema.followingGrants)
                 .values({
                     userId: grant.userId,
-                    accessToken: grant.accessToken,
-                    refreshToken: grant.refreshToken,
+                    accessToken,
+                    refreshToken,
                     expiresAt: grant.expiresAt ? new Date(grant.expiresAt) : null,
                     scope: grant.scope,
                     updatedAt: new Date(grant.updatedAt),
@@ -188,8 +191,8 @@ export class NeonFollowingStore implements FollowingStore {
                 .onConflictDoUpdate({
                     target: schema.followingGrants.userId,
                     set: {
-                        accessToken: grant.accessToken,
-                        refreshToken: grant.refreshToken,
+                        accessToken,
+                        refreshToken,
                         expiresAt: grant.expiresAt ? new Date(grant.expiresAt) : null,
                         scope: grant.scope,
                         updatedAt: new Date(grant.updatedAt),
@@ -205,8 +208,8 @@ export class NeonFollowingStore implements FollowingStore {
             if (!row) return null
             return {
                 userId: row.userId,
-                accessToken: row.accessToken,
-                refreshToken: row.refreshToken,
+                accessToken: openToken(row.accessToken),
+                refreshToken: openToken(row.refreshToken),
                 expiresAt: iso(row.expiresAt),
                 scope: row.scope,
                 updatedAt: row.updatedAt.toISOString(),

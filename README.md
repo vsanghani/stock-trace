@@ -128,6 +128,10 @@ cookie whose id is stored in Postgres, so the identity source can be replaced la
 secret (the value SnapTrade shows once). With `SNAPTRADE_MOCK=1` the same screens run on fixture
 data and do not call SnapTrade.
 
+Access tokens and refresh tokens are encrypted at rest with AES-256-GCM. `TOKEN_ENCRYPTION_KEY`
+is 32 bytes of base64. Each value gets a random IV and a `v1:` prefix so the key can be rotated.
+Outside mock mode, saving or reading a token fails if that key is missing.
+
 Holdings quantities are broker-sourced. Weights multiply those quantities by Plutox prices from
 Yahoo (the same source as `/api/quote`), captured when the daily snapshot is taken. Brokerage
 prices are not stored for display. A page or job only receives a snapshot once it is at least 24
