@@ -64,6 +64,7 @@ export const followingConsents = pgTable(
             .references(() => followingUsers.id, { onDelete: "cascade" }),
         kind: text("kind").notNull(),
         version: text("version").notNull(),
+        textHash: text("text_hash").notNull(),
         acceptedAt: timestamp("accepted_at", { withTimezone: true, mode: "date" }).notNull(),
     },
     (table) => [uniqueIndex("following_consents_user_kind_version").on(table.userId, table.kind, table.version)]

@@ -1,4 +1,19 @@
+import { Fragment } from "react"
+
 import { fill, STRINGS } from "@/lib/following/copy"
+
+function linkedCopy(text: string) {
+    const parts = text.split(/(https:\/\/[^\s)]+)/g)
+    return parts.map((part, index) =>
+        part.startsWith("https://") ? (
+            <a key={index} href={part} className="underline underline-offset-4" rel="noopener noreferrer">
+                {part}
+            </a>
+        ) : (
+            <Fragment key={index}>{part}</Fragment>
+        )
+    )
+}
 
 export function ConsentForm({
     action,
@@ -17,7 +32,7 @@ export function ConsentForm({
 }) {
     return (
         <form action={action} className="mt-6 space-y-4 rounded-xl border border-border p-4">
-            <p className="text-sm leading-relaxed">{body}</p>
+            <p className="text-sm leading-relaxed">{linkedCopy(body)}</p>
             <p className="text-xs text-muted-foreground">{fill(STRINGS.termsVersion, { version })}</p>
             {error ? (
                 <p role="alert" className="text-sm text-destructive">

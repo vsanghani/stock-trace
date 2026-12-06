@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server"
 
-import { establishSession, recordConsent } from "@/lib/following/auth"
+import { establishSession, publicDisplayName, recordConsent } from "@/lib/following/auth"
 import { allowlist, followingEnabled, SESSION_COOKIE, SESSION_DAYS } from "@/lib/following/config"
 import { verifySnapTradeIdToken } from "@/lib/following/oidc"
 import { getBroker, getStore } from "@/lib/following/runtime"
@@ -56,7 +56,6 @@ export async function GET(request: Request) {
             store,
             userId: session.user.id,
             kind: "snaptrade_terms",
-            version: attempt.termsVersion,
             accepted: true,
             at: attempt.termsAcceptedAt,
         })
@@ -68,7 +67,8 @@ export async function GET(request: Request) {
             scope: tokens.scope,
             updatedAt: now.toISOString(),
         })
-        const response = NextResponse.redirect(new URL("/following/consent/tester", url.origin))
+        const nextPath = publicDisplayName(session.user.displayName) ? "/following/consent/tester" : "/following/name"
+        const response = NextResponse.redirect(new URL(nextPath, url.origin))
         response.cookies.set(SESSION_COOKIE, session.sessionId, {
             httpOnly: true,
             sameSite: "lax",

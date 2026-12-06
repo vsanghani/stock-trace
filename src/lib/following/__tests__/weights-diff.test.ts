@@ -180,7 +180,7 @@ describe("alert sentences", () => {
                 weightPct: 4,
                 capturedAt: "2026-12-04T22:15:00.000Z",
             })
-        ).toBe("Avery Chen opened a position in AAPL, 4% weight, as at 4 Dec 2026, 22:15 UTC.")
+        ).toBe("Avery Chen opened a position in AAPL, now 4% weight, as at 4 Dec 2026, 22:15 UTC.")
         expect(formatWeight(31.15)).toBe("31.15%")
     })
 })

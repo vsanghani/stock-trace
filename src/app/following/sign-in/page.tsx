@@ -2,8 +2,8 @@ import { redirect } from "next/navigation"
 
 import { beginSnapTradeSignIn, signInFixture } from "@/app/following/actions"
 import { ConsentForm } from "@/components/following/consent-form"
-import { allowlist, consentVersion, snaptradeConfigured, snaptradeMock } from "@/lib/following/config"
-import { fill, STRINGS } from "@/lib/following/copy"
+import { allowlist, snaptradeConfigured, snaptradeMock } from "@/lib/following/config"
+import { CONSENT_VERSIONS, fill, STRINGS } from "@/lib/following/copy"
 import { FIXTURE_PEOPLE } from "@/lib/following/fixtures"
 import { errorMessage } from "@/lib/following/notices"
 import { getCurrentUser } from "@/lib/following/runtime"
@@ -17,7 +17,7 @@ export default async function SignInPage({ searchParams }: { searchParams: Promi
     const error = errorMessage(query.error)
     const invited = allowlist().emails
     const fixtures = snaptradeMock() ? FIXTURE_PEOPLE.filter((person) => invited.includes(person.email)) : []
-    const version = consentVersion("snaptrade_terms")
+    const version = CONSENT_VERSIONS.snaptrade_terms
 
     return (
         <div className="space-y-6">

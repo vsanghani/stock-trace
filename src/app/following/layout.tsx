@@ -21,6 +21,9 @@ export default async function FollowingLayout({ children }: { children: React.Re
     return (
         <div className="container mx-auto max-w-3xl px-4 py-10">
             <FollowingSubnav signedIn={Boolean(user)} />
+            <p className="mb-6 rounded-xl border border-border bg-secondary/40 px-4 py-3 text-sm leading-relaxed">
+                {STRINGS.bannerShort}
+            </p>
             {children}
             <FollowingDisclaimer />
         </div>

@@ -201,12 +201,11 @@ describe("consent and sessions", () => {
             store,
             userId: "user_sam",
             kind: "tester",
-            version: "2026-12-06",
             accepted: false,
             at: NOW.toISOString(),
         })
         expect(denied).toEqual({ ok: false, error: "unchecked" })
-        expect(await store.getConsent("user_sam", "tester", "2026-12-06")).toBeNull()
+        expect(await store.getConsent("user_sam", "tester", "2026-12-08-1")).toBeNull()
         await store.insertUser({
             id: "user_sam",
             snaptradeSub: "mock-sam",
@@ -220,7 +219,6 @@ describe("consent and sessions", () => {
             store,
             userId: "user_sam",
             kind: "tester",
-            version: "2026-12-06",
             accepted: true,
             at: "2026-12-01T00:00:00.000Z",
         })
@@ -229,7 +227,6 @@ describe("consent and sessions", () => {
             store,
             userId: "user_sam",
             kind: "tester",
-            version: "2026-12-06",
             accepted: true,
             at: "2026-12-06T00:00:00.000Z",
         })
@@ -282,6 +279,24 @@ describe("consent and sessions", () => {
         })
         expect(capped).toEqual({ ok: false, error: "cap" })
     })
+
+    it("does not publish an email address as a display name", async () => {
+        const store = new MemoryFollowingStore()
+        const session = await establishSession({
+            store,
+            email: "sam.okonkwo@example.com",
+            emailVerified: true,
+            sub: "mock-sam",
+            displayName: "sam.okonkwo@example.com",
+            allowlist: ["sam.okonkwo@example.com"],
+            now: NOW,
+        })
+        expect(session.ok).toBe(true)
+        if (!session.ok) return
+        expect(session.user.displayName).toBe("")
+        expect(session.user.displayName).not.toContain("@")
+        expect(session.user.slug).not.toContain("example.com")
+    })
 })
 
 describe("oidc checks", () => {
@@ -308,7 +323,22 @@ describe("oidc checks", () => {
             .setExpirationTime("2m")
             .sign(privateKey)
         const claims = await verifySnapTradeIdToken(token, { audience: "client-id", nonce: "nonce-1", jwks })
-        expect(claims).toMatchObject({ sub: "sub-sam", email: "sam.okonkwo@example.com", emailVerified: true })
+        expect(claims).toMatchObject({ sub: "sub-sam", email: "sam.okonkwo@example.com", emailVerified: true, name: "Sam Okonkwo" })
+        const nameless = await new SignJWT({
+            nonce: "nonce-1",
+            email: "sam.okonkwo@example.com",
+            email_verified: true,
+        })
+            .setProtectedHeader({ alg: "RS256", kid: "test-key" })
+            .setIssuer("https://api.snaptrade.com")
+            .setAudience("client-id")
+            .setSubject("sub-sam")
+            .setIssuedAt()
+            .setExpirationTime("2m")
+            .sign(privateKey)
+        const withoutName = await verifySnapTradeIdToken(nameless, { audience: "client-id", nonce: "nonce-1", jwks })
+        expect(withoutName.name).toBe("")
+        expect(withoutName.name).not.toContain("@")
         await expect(verifySnapTradeIdToken(token, { audience: "client-id", nonce: "other", jwks })).rejects.toThrow(/nonce/)
     })
 })

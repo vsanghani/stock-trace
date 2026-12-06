@@ -1,4 +1,4 @@
-import type { ConsentKind } from "@/lib/following/config"
+import type { ConsentKind } from "@/lib/following/copy"
 import type { StoredChange, StoredPosition, StoredSnapshot } from "@/lib/following/publish"
 
 export type User = {
@@ -50,6 +50,7 @@ export type Consent = {
     userId: string
     kind: ConsentKind
     version: string
+    textHash: string
     acceptedAt: string
 }
 
@@ -98,6 +99,8 @@ export type FollowingStore = {
     listConnections(userId: string): Promise<Connection[]>
     listConnectedUsers(): Promise<User[]>
     saveConsent(consent: Consent): Promise<Consent>
+    updateDisplayName(userId: string, displayName: string): Promise<User | null>
+    deleteBrokerageData(userId: string): Promise<void>
     getConsent(userId: string, kind: ConsentKind, version: string): Promise<Consent | null>
     listLeaderConsented(version: string): Promise<User[]>
     upsertSnapshot(snapshot: SnapshotWrite): Promise<{ id: string; capturedAt: string }>

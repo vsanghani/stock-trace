@@ -1,21 +1,37 @@
 import Link from "next/link"
 import { redirect } from "next/navigation"
 
-import { consentVersion } from "@/lib/following/config"
-import { STRINGS } from "@/lib/following/copy"
+import { publicDisplayName } from "@/lib/following/auth"
+import { consentIsCurrent } from "@/lib/following/consent"
+import { crossUserSharingEnabled } from "@/lib/following/config"
+import { CONSENT_VERSIONS, STRINGS } from "@/lib/following/copy"
 import { formatJoined } from "@/lib/following/format"
 import { directoryOrder } from "@/lib/following/publish"
-import { requireTester } from "@/lib/following/runtime"
+import { requireNamedTester } from "@/lib/following/runtime"
 
 export const dynamic = "force-dynamic"
 
 export default async function DirectoryPage() {
-    const gate = await requireTester()
+    const gate = await requireNamedTester()
     if (!gate.ok) {
         if ("redirectTo" in gate) redirect(gate.redirectTo)
         return <p className="text-sm">{gate.message}</p>
     }
-    const leaders = directoryOrder(await gate.store.listLeaderConsented(consentVersion("leader")))
+    if (!crossUserSharingEnabled()) {
+        return (
+            <div className="space-y-6">
+                <h1 className="text-3xl font-bold tracking-tight">{STRINGS.directoryTitle}</h1>
+                <p className="text-sm">{STRINGS.sharingOff}</p>
+            </div>
+        )
+    }
+    const consented = await gate.store.listLeaderConsented(CONSENT_VERSIONS.leader)
+    const visible = []
+    for (const leader of consented) {
+        const row = await gate.store.getConsent(leader.id, "leader", CONSENT_VERSIONS.leader)
+        if (consentIsCurrent(row, "leader") && publicDisplayName(leader.displayName)) visible.push(leader)
+    }
+    const leaders = directoryOrder(visible)
 
     return (
         <div className="space-y-6">

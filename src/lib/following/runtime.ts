@@ -2,15 +2,18 @@ import { cache } from "react"
 import { cookies } from "next/headers"
 
 import { MockBrokerClient, type BrokerClient } from "@/lib/following/brokers"
+import { consentIsCurrent } from "@/lib/following/consent"
+import { CONSENT_VERSIONS } from "@/lib/following/copy"
 import {
     allowlist,
-    consentVersion,
+    crossUserSharingEnabled,
     databaseUrl,
     followingEnabled,
     SESSION_COOKIE,
     snaptradeMock,
     storageMode,
 } from "@/lib/following/config"
+import { publicDisplayName } from "@/lib/following/auth"
 import { STRINGS } from "@/lib/following/copy"
 import { seedMockCatalog } from "@/lib/following/fixtures"
 import { getMemoryStore, resetMemoryStoreForTests } from "@/lib/following/memory-store"
@@ -115,7 +118,20 @@ export async function requireTester(): Promise<TesterGate> {
     }
     const user = await getCurrentUser()
     if (!user) return { ok: false, redirectTo: "/following/sign-in" }
-    const tester = await store.getConsent(user.id, "tester", consentVersion("tester"))
-    if (!tester) return { ok: false, redirectTo: "/following/consent/tester" }
+    const tester = await store.getConsent(user.id, "tester", CONSENT_VERSIONS.tester)
+    if (!consentIsCurrent(tester, "tester")) return { ok: false, redirectTo: "/following/consent/tester" }
     return { ok: true, store, user }
+}
+
+export async function requireNamedTester(): Promise<TesterGate> {
+    const gate = await requireTester()
+    if (!gate.ok) return gate
+    if (!publicDisplayName(gate.user.displayName)) {
+        return { ok: false, redirectTo: "/following/name" }
+    }
+    return gate
+}
+
+export function sharingWithOthersEnabled(): boolean {
+    return crossUserSharingEnabled()
 }

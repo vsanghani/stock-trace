@@ -22,6 +22,10 @@ export function errorMessage(code: string | undefined): string | undefined {
             return STRINGS.snaptradeNotConfigured
         case "storage":
             return STRINGS.storageMissing
+        case "name":
+            return STRINGS.chooseNameInvalid
+        case "disconnect":
+            return STRINGS.brokerFailed
         default:
             return undefined
     }

@@ -126,7 +126,12 @@ export class MemoryFollowingStore implements FollowingStore {
         const existing = [...this.consents.values()].find(
             (row) => row.userId === consent.userId && row.kind === consent.kind && row.version === consent.version
         )
-        if (existing) return existing
+        if (existing && existing.textHash === consent.textHash) return existing
+        if (existing) {
+            existing.textHash = consent.textHash
+            existing.acceptedAt = consent.acceptedAt
+            return existing
+        }
         this.consents.set(consent.id, consent)
         return consent
     }
@@ -217,6 +222,32 @@ export class MemoryFollowingStore implements FollowingStore {
 
     async recordSyncRun(run: SyncRun): Promise<void> {
         this.runs.push(run)
+    }
+
+    async updateDisplayName(userId: string, displayName: string): Promise<User | null> {
+        const user = this.users.get(userId)
+        if (!user) return null
+        user.displayName = displayName
+        return user
+    }
+
+    async deleteBrokerageData(userId: string): Promise<void> {
+        this.grants.delete(userId)
+        for (const [id, connection] of this.connections) {
+            if (connection.userId === userId) this.connections.delete(id)
+        }
+        for (const [id, snapshot] of this.snapshots) {
+            if (snapshot.userId === userId) this.snapshots.delete(id)
+        }
+        for (const [id, change] of this.changes) {
+            if (change.leaderId === userId) this.changes.delete(id)
+        }
+        for (const [key, follow] of this.follows) {
+            if (follow.followerId === userId || follow.leaderId === userId) this.follows.delete(key)
+        }
+        for (const [id, consent] of this.consents) {
+            if (consent.userId === userId && consent.kind === "leader") this.consents.delete(id)
+        }
     }
 }
 

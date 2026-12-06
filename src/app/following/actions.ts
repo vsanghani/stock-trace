@@ -2,16 +2,17 @@
 
 import { notFound, redirect } from "next/navigation"
 
-import { establishSession, newState, pkcePair, recordConsent } from "@/lib/following/auth"
+import { establishSession, newState, pkcePair, publicDisplayName, recordConsent } from "@/lib/following/auth"
+import { consentIsCurrent } from "@/lib/following/consent"
 import {
     allowlist,
-    consentVersion,
     followingEnabled,
     minAvgDollarVolume,
     snaptradeConfigured,
     snaptradeMock,
     SNAPTRADE_SCOPE,
 } from "@/lib/following/config"
+import { CONSENT_VERSIONS } from "@/lib/following/copy"
 import { FIXTURE_PEOPLE } from "@/lib/following/fixtures"
 import { siteUrl } from "@/lib/site"
 import { clearSessionCookie, getBroker, getCurrentUser, getPrices, getStore, requireTester, setSessionCookie } from "@/lib/following/runtime"
@@ -52,7 +53,6 @@ export async function signInFixture(formData: FormData) {
         store,
         userId: session.user.id,
         kind: "snaptrade_terms",
-        version: consentVersion("snaptrade_terms"),
         accepted: true,
         at: now.toISOString(),
     })
@@ -65,8 +65,9 @@ export async function signInFixture(formData: FormData) {
         updatedAt: now.toISOString(),
     })
     await setSessionCookie(session.sessionId)
-    const tester = await store.getConsent(session.user.id, "tester", consentVersion("tester"))
-    redirect(tester ? "/following" : "/following/consent/tester")
+    const tester = await store.getConsent(session.user.id, "tester", CONSENT_VERSIONS.tester)
+    if (!publicDisplayName(session.user.displayName)) redirect("/following/name")
+    redirect(consentIsCurrent(tester, "tester") ? "/following" : "/following/consent/tester")
 }
 
 export async function beginSnapTradeSignIn(formData: FormData) {
@@ -88,7 +89,7 @@ export async function beginSnapTradeSignIn(formData: FormData) {
         codeVerifier: verifier,
         nonce,
         expiresAt: new Date(now.getTime() + 10 * 60 * 1000).toISOString(),
-        termsVersion: consentVersion("snaptrade_terms"),
+        termsVersion: CONSENT_VERSIONS.snaptrade_terms,
         termsAcceptedAt: now.toISOString(),
     })
     const broker = await getBroker()
@@ -110,7 +111,6 @@ async function accept(kind: "tester" | "leader" | "snaptrade_terms", next: strin
         store,
         userId: user.id,
         kind,
-        version: consentVersion(kind),
         accepted: true,
         at: new Date().toISOString(),
     })
@@ -139,8 +139,8 @@ export async function beginConnect() {
         if ("redirectTo" in gate) redirect(gate.redirectTo)
         redirect("/following")
     }
-    const terms = await gate.store.getConsent(gate.user.id, "snaptrade_terms", consentVersion("snaptrade_terms"))
-    if (!terms) redirect("/following/consent/snaptrade")
+    const terms = await gate.store.getConsent(gate.user.id, "snaptrade_terms", CONSENT_VERSIONS.snaptrade_terms)
+    if (!consentIsCurrent(terms, "snaptrade_terms")) redirect("/following/consent/snaptrade")
     const grant = await gate.store.getGrant(gate.user.id)
     if (!grant) redirect("/following/sign-in")
     const broker = await getBroker()
@@ -160,8 +160,8 @@ export async function followPerson(formData: FormData) {
     const slug = String(formData.get("slug") ?? "")
     const leader = await gate.store.getUserBySlug(slug)
     if (!leader) redirect("/following/directory")
-    const consent = await gate.store.getConsent(leader.id, "leader", consentVersion("leader"))
-    if (!consent) redirect("/following/directory")
+    const consent = await gate.store.getConsent(leader.id, "leader", CONSENT_VERSIONS.leader)
+    if (!consentIsCurrent(consent, "leader") || !publicDisplayName(leader.displayName)) redirect("/following/directory")
     const result = await gate.store.follow(gate.user.id, leader.id, new Date().toISOString())
     const notice = result === "ok" || result === "exists" ? "following" : result
     redirect(`/following/leaders/${encodeURIComponent(slug)}?notice=${notice}`)
@@ -195,6 +195,64 @@ export async function signOutFollowing() {
     }
     await clearSessionCookie()
     redirect("/following")
+}
+
+export async function saveDisplayName(formData: FormData) {
+    if (!followingEnabled()) notFound()
+    const user = await getCurrentUser()
+    if (!user) redirect("/following/sign-in")
+    const chosen = publicDisplayName(String(formData.get("displayName") ?? ""))
+    if (!chosen) redirect("/following/name?error=name")
+    const store = await getStore()
+    await store.updateDisplayName(user.id, chosen)
+    const tester = await store.getConsent(user.id, "tester", CONSENT_VERSIONS.tester)
+    redirect(consentIsCurrent(tester, "tester") ? "/following" : "/following/consent/tester")
+}
+
+export async function disconnectBrokerage() {
+    const gate = await requireTester()
+    if (!gate.ok) {
+        if ("redirectTo" in gate) redirect(gate.redirectTo)
+        redirect("/following")
+    }
+    const grant = await gate.store.getGrant(gate.user.id)
+    if (grant && !snaptradeMock()) {
+        const clientId = process.env.SNAPTRADE_CLIENT_ID?.trim() ?? ""
+        const clientSecret = process.env.SNAPTRADE_CONSUMER_KEY?.trim() ?? ""
+        if (!clientId || !clientSecret) redirect("/following/data?error=disconnect")
+        const { revokeRefreshToken } = await import("@/lib/following/snaptrade-live")
+        const revoked = await revokeRefreshToken({
+            clientId,
+            clientSecret,
+            refreshToken: grant.refreshToken,
+        })
+        if (!revoked) redirect("/following/data?error=disconnect")
+    }
+    await gate.store.clearGrant(gate.user.id)
+    const now = new Date().toISOString()
+    for (const connection of await gate.store.listConnections(gate.user.id)) {
+        await gate.store.upsertConnection({ ...connection, status: "disconnected", updatedAt: now })
+    }
+    redirect("/following/data?notice=disconnected")
+}
+
+export async function deleteMyBrokerageData() {
+    const gate = await requireTester()
+    if (!gate.ok) {
+        if ("redirectTo" in gate) redirect(gate.redirectTo)
+        redirect("/following")
+    }
+    const grant = await gate.store.getGrant(gate.user.id)
+    if (grant && !snaptradeMock()) {
+        const clientId = process.env.SNAPTRADE_CLIENT_ID?.trim() ?? ""
+        const clientSecret = process.env.SNAPTRADE_CONSUMER_KEY?.trim() ?? ""
+        if (clientId && clientSecret) {
+            const { revokeRefreshToken } = await import("@/lib/following/snaptrade-live")
+            await revokeRefreshToken({ clientId, clientSecret, refreshToken: grant.refreshToken })
+        }
+    }
+    await gate.store.deleteBrokerageData(gate.user.id)
+    redirect("/following/data?notice=deleted")
 }
 
 export async function syncLinkedBroker(userId: string) {

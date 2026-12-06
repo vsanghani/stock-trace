@@ -57,6 +57,7 @@ CREATE TABLE "following_consents" (
   "user_id" text NOT NULL,
   "kind" text NOT NULL,
   "version" text NOT NULL,
+  "text_hash" text NOT NULL,
   "accepted_at" timestamptz NOT NULL,
   CONSTRAINT "following_consents_user_id_following_users_id_fk" FOREIGN KEY ("user_id") REFERENCES "following_users"("id") ON DELETE cascade
 );

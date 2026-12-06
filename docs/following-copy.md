@@ -23,11 +23,17 @@ Important information
 
 ### `disclaimer`
 
-TODO(legal review): This is general information only, not personal advice. Past performance is not indicative of future results. Following does not place trades or hold funds.
+Following provides factual information only. It does not give financial product advice, and it does not recommend any investment or any person. Plutox is not licensed to give financial product advice and is not a broker. We never hold your money, place trades or manage your account. Portfolio information comes from other people's linked brokerage accounts, covers only the accounts they linked, is shown at least 24 hours after it was captured, and may be incomplete or out of date. Before you make any investment decision, think about your own objectives, financial situation and needs, read the relevant disclosure documents (such as a Product Disclosure Statement) and consider talking to a licensed financial adviser. Past performance is not a reliable indicator of future performance.
 
 ### `legalEntity`
 
-TODO(legal review): [Legal entity name]
+Operated by [ENTITY NAME, ABN].
+
+## Opening banner
+
+### `bannerShort`
+
+Factual information only. Not advice, and not a recommendation to buy, sell or hold anything.
 
 ## Overview
 
@@ -37,11 +43,11 @@ Following
 
 ### `overviewIntro`
 
-Following shows broker-sourced holdings for people who have agreed to share them with followers.
+Following shows factual, delayed information about the holdings in brokerage accounts that people have chosen to link and share with followers. It is not advice and not a recommendation.
 
 ### `overviewDetail`
 
-Weights are percentage weights only. Quantities are broker-sourced. Prices used for weights are Plutox prices. Figures are shown with an as at time, and only once a snapshot is at least 24 hours old.
+Weights are percentage weights only, calculated by Plutox. Quantities are broker-sourced and cover only the account(s) the person linked. Prices used for weights are Plutox prices, not brokerage prices. Every figure shows an as at time and appears only once a snapshot is at least 24 hours old.
 
 ### `overviewNoTrades`
 
@@ -83,7 +89,7 @@ Directory
 
 ### `directoryIntro`
 
-People who agreed to show broker-sourced holdings to followers. Listed A to Z by name.
+People who agreed to show broker-sourced holdings to followers, listed A to Z by name. The order is alphabetical only. Plutox does not rate, rank or endorse anyone.
 
 ### `directoryEmpty`
 
@@ -107,7 +113,7 @@ Holdings
 
 ### `holdingsHidden`
 
-Holdings are shown to followers.
+Holdings and position changes are shown only to people who follow this person.
 
 ### `holdingsEmpty`
 
@@ -127,7 +133,7 @@ Shown only once the snapshot is at least 24 hours old.
 
 ### `sourceNote`
 
-Quantities are broker-sourced. Weights use Plutox prices.
+Quantities are broker-sourced from the account(s) this person linked, which may not be all of their accounts. Weights use Plutox prices.
 
 ### `symbolHeading`
 
@@ -163,6 +169,10 @@ This person agreed to show broker-sourced holdings to followers.
 
 Follow
 
+### `followNote`
+
+Following {name} shows you changes to their reported holdings here. The information is at least 24 hours old and is not a recommendation to buy, sell or hold anything.
+
 ### `unfollow`
 
 Unfollow
@@ -187,7 +197,7 @@ Alerts
 
 ### `alertsIntro`
 
-Facts from daily snapshots. This page loads them when you open it. Nothing is pushed or emailed.
+Facts from daily snapshots, each at least 24 hours old. This page loads them when you open it. Nothing is pushed or emailed. Information only, not a recommendation to buy, sell or hold anything.
 
 ### `alertsEmpty`
 
@@ -195,11 +205,11 @@ No alerts yet.
 
 ### `alertOpen`
 
-{name} opened a position in {symbol}, {weight} weight, as at {asAt}.
+{name} opened a position in {symbol}, now {weight} weight, as at {asAt}.
 
 ### `alertClose`
 
-{name} closed a position in {symbol}, {weight} weight, as at {asAt}.
+{name} closed a position in {symbol} (previously {weight} weight), as at {asAt}.
 
 ## Sign-in
 
@@ -221,11 +231,11 @@ Continue as {name}
 
 ### `agreeAndContinue`
 
-Agree and continue
+Agree and Continue
 
 ### `checkboxHint`
 
-Tick the checkbox, then choose Agree and continue.
+Tick the checkbox, then choose Agree and Continue.
 
 ## Brokerage consent
 
@@ -235,11 +245,11 @@ Brokerage access
 
 ### `snaptradeConsentBody`
 
-TODO(legal review): Brokerage access is read-only. Following receives broker-sourced position quantities. Prices used for weights come from Plutox, not from the brokerage. Following does not place trades or hold funds.
+Following uses SnapTrade, a third-party service run by Passiv Inc., to sign you in and to read your brokerage account. By continuing you agree to SnapTrade's End User Terms and Conditions (https://snaptrade.com/terms-and-conditions) and you acknowledge its Privacy Policy (https://snaptrade.com/privacy-policy). Access is read-only: Following can see your account and its position quantities but cannot place, change or cancel orders. Prices used for weights come from Plutox, not from your brokerage. Following never sees your brokerage login details. Following does not place trades or hold funds. Your sign-in details and linked-account data are processed by SnapTrade in Canada and stored by Plutox with Neon in AWS ap-southeast-2 (Sydney). SnapTrade's privacy policy says personal information may also be processed in the United States.
 
 ### `snaptradeCheckbox`
 
-I agree to the brokerage access terms above.
+I have read and agree to SnapTrade's End User Terms and Conditions and the brokerage access terms above.
 
 ## Tester consent
 
@@ -249,11 +259,11 @@ Tester consent
 
 ### `testerConsentBody`
 
-TODO(legal review): These tester terms apply to invited access to Following. The pages show general information only, not personal advice. Past performance is not indicative of future results. TODO(legal review): [Legal entity name] does not place trades or hold funds.
+These terms apply to your invited access to the Following preview, a closed test run by [ENTITY NAME, ABN] (Plutox) for a small group of invited testers. Following provides factual information only. It is not financial product advice, it is not a recommendation to buy, sell or hold anything, and it does not take your objectives, financial situation or needs into account. Plutox is not licensed to give financial product advice. Information about other testers comes from their linked brokerage accounts, is shown at least 24 hours after it was captured, and may be incomplete or out of date. Past performance is not a reliable indicator of future performance. Any decision you make is your own, made in your own brokerage account. Following does not place trades or hold funds. You must be 18 or older. Keep what you see in Following to yourself: do not share, post or pass on other testers' holdings or changes. Do not use Following to trade against or take advantage of other testers. Plutox may end your access at any time. Questions or requests: [CONTACT EMAIL].
 
 ### `testerCheckbox`
 
-I agree to the tester terms above.
+I have read and agree to the tester terms above.
 
 ## Consent to show holdings
 
@@ -263,11 +273,11 @@ Show holdings
 
 ### `leaderConsentBody`
 
-TODO(legal review): I agree that people who follow me may see my broker-sourced holdings as percentage weights, and dated position changes, after each snapshot is at least 24 hours old. No commentary is added.
+I consent to Plutox publishing information from my linked brokerage account(s) to the other invited testers. My name, as taken from my SnapTrade profile, is listed in the directory for all invited testers. My holdings, shown as percentage weights of my linked portfolio, and dated changes when I open or close a position, are shown only to testers who follow me, and only once each snapshot is at least 24 hours old. Plutox does not show dollar balances, account numbers or my email address. I understand that: (1) Plutox receives my account data through SnapTrade in Canada and stores it with Neon in AWS ap-southeast-2 (Sydney). SnapTrade's privacy policy says personal information may also be processed in the United States; (2) information other testers have already seen cannot be recalled; (3) I am not giving advice, I will not post or pass on commentary or recommendations about any investment, and I will not say or imply that Plutox endorses me; (4) Plutox does not pay me and I am not acting for Plutox; (5) I am 18 or older, and I will tell Plutox if I hold or act under an Australian financial services licence, if I am paid to promote any financial product or brokerage, or if I work for Plutox; (6) I will not trade in order to take advantage of people who follow me. To stop showing my information I can ask at [CONTACT EMAIL]. Plutox will stop showing it within [2] business days and delete my brokerage data within [30] days, except where it must keep records by law.
 
 ### `leaderCheckbox`
 
-I agree to show my broker-sourced holdings to people who follow me.
+I consent to the publication described above and I agree to the terms above.
 
 ### `termsVersion`
 
@@ -305,7 +315,57 @@ The brokerage link needs attention.
 
 ### `brokerSaved`
 
-The brokerage is linked. Holdings are shown after a daily snapshot is 24 hours old, and only if you have agreed to show them.
+The brokerage is linked. Your holdings are shown to people who follow you only after a daily snapshot is at least 24 hours old, and only if you have agreed to show them.
+
+## Display name
+
+### `chooseNameTitle`
+
+Choose a display name
+
+### `chooseNameBody`
+
+Choose the name other testers will see. An email address is not a display name and is not shown.
+
+### `chooseNameLabel`
+
+Display name
+
+### `chooseNameSubmit`
+
+Save display name
+
+### `chooseNameInvalid`
+
+Enter a display name that is not an email address.
+
+## Sharing gate
+
+### `sharingOff`
+
+Sharing holdings with other testers is not enabled.
+
+## Disconnect and deletion
+
+### `disconnectBrokerage`
+
+Disconnect brokerage
+
+### `disconnectDone`
+
+The brokerage is disconnected. Following will stop reading it.
+
+### `deleteData`
+
+Delete brokerage data
+
+### `deletionNotice`
+
+To stop showing my information I can ask at [CONTACT EMAIL]. Plutox will stop showing it within [2] business days and delete my brokerage data within [30] days, except where it must keep records by law.
+
+### `deleteDone`
+
+Your brokerage data has been deleted from Following.
 
 ### `brokerCancelled`
 

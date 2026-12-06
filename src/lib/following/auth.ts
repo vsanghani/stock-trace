@@ -1,7 +1,17 @@
 import { createHash, randomBytes, randomUUID } from "node:crypto"
 
-import { SESSION_DAYS, USER_CAP, type ConsentKind } from "@/lib/following/config"
+import { consentTextHash } from "@/lib/following/consent"
+import { SESSION_DAYS, USER_CAP } from "@/lib/following/config"
+import { CONSENT_VERSIONS, type ConsentKind } from "@/lib/following/copy"
 import type { FollowingStore, User } from "@/lib/following/types"
+
+/** A name other testers may see. Email addresses are never a display name. */
+export function publicDisplayName(name: string): string | null {
+    const trimmed = name.trim()
+    if (trimmed.length < 2 || trimmed.length > 40) return null
+    if (trimmed.includes("@")) return null
+    return trimmed
+}
 
 export function slugify(name: string): string {
     const base = name
@@ -48,10 +58,12 @@ export async function establishSession(options: {
     }
     if (!user) {
         if ((await options.store.countUsers()) >= USER_CAP) return { ok: false, error: "cap" }
-        let slug = slugify(options.displayName || email)
+        const chosen = publicDisplayName(options.displayName)
+        const slugSource = chosen ?? options.sub
+        let slug = slugify(slugSource)
         let suffix = 2
         while (await options.store.getUserBySlug(slug)) {
-            slug = `${slugify(options.displayName || email)}-${suffix}`
+            slug = `${slugify(slugSource)}-${suffix}`
             suffix += 1
         }
         user = await options.store.insertUser({
@@ -59,7 +71,7 @@ export async function establishSession(options: {
             snaptradeSub: options.sub,
             email,
             emailVerified: true,
-            displayName: (options.displayName || email).slice(0, 80),
+            displayName: chosen ?? "",
             slug,
             createdAt: options.now.toISOString(),
         })
@@ -74,7 +86,6 @@ export async function recordConsent(options: {
     store: FollowingStore
     userId: string
     kind: ConsentKind
-    version: string
     accepted: boolean
     at: string
 }): Promise<{ ok: true; acceptedAt: string } | { ok: false; error: "unchecked" }> {
@@ -83,7 +94,8 @@ export async function recordConsent(options: {
         id: randomUUID(),
         userId: options.userId,
         kind: options.kind,
-        version: options.version,
+        version: CONSENT_VERSIONS[options.kind],
+        textHash: consentTextHash(options.kind),
         acceptedAt: options.at,
     })
     return { ok: true, acceptedAt: saved.acceptedAt }

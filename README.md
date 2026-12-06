@@ -139,9 +139,14 @@ hours old, and the page shows that as at time. Equities and ETFs at or above
 `FOLLOWING_MIN_AVG_DOLLAR_VOLUME` (default 1,000,000) are included. Alerts are sentences loaded
 when someone opens the alerts page. Nothing is emailed or pushed.
 
-People agree with an unticked checkbox and a separate "Agree and continue" button. The proof
-(user, version, timestamp) is stored for brokerage access, tester access, and showing holdings
-to followers.
+People agree with an unticked checkbox and a separate "Agree and Continue" button. The proof
+stored for each acceptance is the person, a version constant next to the consent text, a hash
+of that text, and the time. There is no environment default for those versions.
+
+Real SnapTrade keys do not show one tester's holdings to another unless
+`SNAPTRADE_SHARING_CONSENT_ON_FILE=1`. While user-facing copy still contains square-bracket
+placeholders, `COPY_TRADING_ENABLED` stays off outside mock mode. `npm run check:legal-placeholders`
+exits with an error while those placeholders remain. It is not part of `npm run build`.
 
 Set `DATABASE_URL` to the Neon pooled connection string. Apply `drizzle/0000_following.sql` with
 `npm run db:migrate`. Use `DATABASE_URL_UNPOOLED` (no `-pooler` host) for that command when you

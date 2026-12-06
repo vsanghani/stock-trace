@@ -2,8 +2,8 @@ import { notFound, redirect } from "next/navigation"
 
 import { agreeLeader, agreeSnapTrade, agreeTester } from "@/app/following/actions"
 import { ConsentForm } from "@/components/following/consent-form"
-import { consentVersion, type ConsentKind } from "@/lib/following/config"
-import { STRINGS } from "@/lib/following/copy"
+import { consentIsCurrent } from "@/lib/following/consent"
+import { CONSENT_VERSIONS, type ConsentKind, STRINGS } from "@/lib/following/copy"
 import { errorMessage } from "@/lib/following/notices"
 import { getCurrentUser, getStore } from "@/lib/following/runtime"
 
@@ -49,9 +49,9 @@ export default async function ConsentPage({
     const user = await getCurrentUser()
     if (!user) redirect("/following/sign-in")
     const store = await getStore()
-    const version = consentVersion(page.kind)
+    const version = CONSENT_VERSIONS[page.kind]
     const existing = await store.getConsent(user.id, page.kind, version)
-    if (existing && page.kind === "tester") redirect("/following")
+    if (consentIsCurrent(existing, page.kind) && page.kind === "tester") redirect("/following")
     const query = await searchParams
 
     return (

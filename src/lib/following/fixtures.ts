@@ -1,6 +1,8 @@
 import { randomUUID } from "node:crypto"
 
-import { consentVersion, SNAPTRADE_SCOPE, type ConsentKind } from "@/lib/following/config"
+import { consentTextHash } from "@/lib/following/consent"
+import { SNAPTRADE_SCOPE } from "@/lib/following/config"
+import { CONSENT_VERSIONS, type ConsentKind } from "@/lib/following/copy"
 import type { InstrumentQuote } from "@/lib/following/eligibility"
 import { holdingWeights } from "@/lib/following/weights"
 import type { StoredPosition } from "@/lib/following/publish"
@@ -116,7 +118,8 @@ async function consent(store: FollowingStore, userId: string, kind: ConsentKind,
         id: randomUUID(),
         userId,
         kind,
-        version: consentVersion(kind),
+        version: CONSENT_VERSIONS[kind],
+        textHash: consentTextHash(kind),
         acceptedAt: at,
     })
 }

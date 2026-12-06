@@ -2,12 +2,14 @@ import Link from "next/link"
 import { notFound, redirect } from "next/navigation"
 
 import { followPerson, unfollowPerson } from "@/app/following/actions"
-import { consentVersion, minAvgDollarVolume } from "@/lib/following/config"
-import { fill, STRINGS } from "@/lib/following/copy"
+import { publicDisplayName } from "@/lib/following/auth"
+import { consentIsCurrent } from "@/lib/following/consent"
+import { crossUserSharingEnabled, minAvgDollarVolume } from "@/lib/following/config"
+import { CONSENT_VERSIONS, fill, STRINGS } from "@/lib/following/copy"
 import { formatAsAt, formatFloor, formatJoined, formatWeight, positionChangeSentence } from "@/lib/following/format"
 import { profileNotice } from "@/lib/following/notices"
 import { latestPublished, toPublicHoldings, visibleChanges } from "@/lib/following/publish"
-import { requireTester } from "@/lib/following/runtime"
+import { requireNamedTester } from "@/lib/following/runtime"
 
 export const dynamic = "force-dynamic"
 
@@ -18,7 +20,7 @@ export default async function LeaderPage({
     params: Promise<{ slug: string }>
     searchParams: Promise<{ notice?: string }>
 }) {
-    const gate = await requireTester()
+    const gate = await requireNamedTester()
     if (!gate.ok) {
         if ("redirectTo" in gate) redirect(gate.redirectTo)
         return <p className="text-sm">{gate.message}</p>
@@ -26,11 +28,18 @@ export default async function LeaderPage({
     const { slug } = await params
     const query = await searchParams
     const leader = await gate.store.getUserBySlug(slug)
-    const version = consentVersion("leader")
-    const consent = leader ? await gate.store.getConsent(leader.id, "leader", version) : null
-    if (!leader || !consent) notFound()
+    const consent = leader ? await gate.store.getConsent(leader.id, "leader", CONSENT_VERSIONS.leader) : null
+    if (!leader || !consentIsCurrent(consent, "leader") || !publicDisplayName(leader.displayName)) notFound()
 
     const self = leader.id === gate.user.id
+    if (!self && !crossUserSharingEnabled()) {
+        return (
+            <div className="space-y-4">
+                <h1 className="text-3xl font-bold tracking-tight">{leader.displayName}</h1>
+                <p className="text-sm">{STRINGS.sharingOff}</p>
+            </div>
+        )
+    }
     const follow = self ? null : await gate.store.getFollow(gate.user.id, leader.id)
     const canSeeHoldings = self || Boolean(follow)
     const snapshots = canSeeHoldings ? await gate.store.listPublishedSnapshots(leader.id, new Date()) : []
@@ -59,12 +68,15 @@ export default async function LeaderPage({
             </div>
             {notice ? <p className="text-sm">{notice}</p> : null}
             {!self ? (
-                <form action={follow ? unfollowPerson : followPerson}>
-                    <input type="hidden" name="slug" value={leader.slug} />
-                    <button type="submit" className="rounded-lg border border-border px-3 py-2 text-sm font-medium">
-                        {follow ? STRINGS.unfollow : STRINGS.follow}
-                    </button>
-                </form>
+                <div className="space-y-3">
+                    {!follow ? <p className="text-sm leading-relaxed">{fill(STRINGS.followNote, { name: leader.displayName })}</p> : null}
+                    <form action={follow ? unfollowPerson : followPerson}>
+                        <input type="hidden" name="slug" value={leader.slug} />
+                        <button type="submit" className="rounded-lg border border-border px-3 py-2 text-sm font-medium">
+                            {follow ? STRINGS.unfollow : STRINGS.follow}
+                        </button>
+                    </form>
+                </div>
             ) : null}
             {!canSeeHoldings ? <p className="text-sm">{STRINGS.holdingsHidden}</p> : null}
             {canSeeHoldings ? (

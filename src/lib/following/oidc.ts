@@ -30,11 +30,12 @@ export async function verifySnapTradeIdToken(
     if (payload.nonce !== expected.nonce) throw new Error("ID token nonce mismatch")
     if (typeof payload.sub !== "string" || !payload.sub) throw new Error("ID token is missing a subject")
     const email = typeof payload.email === "string" ? payload.email.trim().toLowerCase() : ""
-    const name = typeof payload.name === "string" && payload.name.trim() ? payload.name.trim() : email
+    const rawName = typeof payload.name === "string" ? payload.name.trim() : ""
+    const name = rawName.includes("@") ? "" : rawName.slice(0, 40)
     return {
         sub: payload.sub,
         email,
         emailVerified: payload.email_verified === true,
-        name: name.slice(0, 80),
+        name,
     }
 }

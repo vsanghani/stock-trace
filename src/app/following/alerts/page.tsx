@@ -1,17 +1,26 @@
 import { redirect } from "next/navigation"
 
+import { crossUserSharingEnabled } from "@/lib/following/config"
 import { STRINGS } from "@/lib/following/copy"
 import { positionChangeSentence } from "@/lib/following/format"
 import { visibleChanges } from "@/lib/following/publish"
-import { requireTester } from "@/lib/following/runtime"
+import { requireNamedTester } from "@/lib/following/runtime"
 
 export const dynamic = "force-dynamic"
 
 export default async function AlertsPage() {
-    const gate = await requireTester()
+    const gate = await requireNamedTester()
     if (!gate.ok) {
         if ("redirectTo" in gate) redirect(gate.redirectTo)
         return <p className="text-sm">{gate.message}</p>
+    }
+    if (!crossUserSharingEnabled()) {
+        return (
+            <div className="space-y-6">
+                <h1 className="text-3xl font-bold tracking-tight">{STRINGS.alertsTitle}</h1>
+                <p className="text-sm">{STRINGS.sharingOff}</p>
+            </div>
+        )
     }
     const follows = await gate.store.listFollowing(gate.user.id)
     const leaders = await gate.store.getUsersByIds(follows.map((follow) => follow.leaderId))

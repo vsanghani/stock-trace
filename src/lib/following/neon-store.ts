@@ -288,12 +288,20 @@ export class NeonFollowingStore implements FollowingStore {
     async saveConsent(consent: Consent): Promise<Consent> {
         return this.run(async () => {
             const existing = await this.getConsent(consent.userId, consent.kind, consent.version)
-            if (existing) return existing
+            if (existing && existing.textHash === consent.textHash) return existing
+            if (existing) {
+                await this.db
+                    .update(schema.followingConsents)
+                    .set({ textHash: consent.textHash, acceptedAt: new Date(consent.acceptedAt) })
+                    .where(eq(schema.followingConsents.id, existing.id))
+                return { ...existing, textHash: consent.textHash, acceptedAt: consent.acceptedAt }
+            }
             await this.db.insert(schema.followingConsents).values({
                 id: consent.id,
                 userId: consent.userId,
                 kind: consent.kind,
                 version: consent.version,
+                textHash: consent.textHash,
                 acceptedAt: new Date(consent.acceptedAt),
             })
             return consent
@@ -320,6 +328,7 @@ export class NeonFollowingStore implements FollowingStore {
                 userId: row.userId,
                 kind: row.kind as Consent["kind"],
                 version: row.version,
+                textHash: row.textHash,
                 acceptedAt: row.acceptedAt.toISOString(),
             }
         })
@@ -536,6 +545,33 @@ export class NeonFollowingStore implements FollowingStore {
                 changesRecorded: String(run.changesRecorded),
                 skipped: String(run.skipped),
             })
+        })
+    }
+
+    async updateDisplayName(userId: string, displayName: string): Promise<User | null> {
+        return this.run(async () => {
+            const rows = await this.db
+                .update(schema.followingUsers)
+                .set({ displayName })
+                .where(eq(schema.followingUsers.id, userId))
+                .returning()
+            return rows[0] ? mapUser(rows[0]) : null
+        })
+    }
+
+    async deleteBrokerageData(userId: string): Promise<void> {
+        await this.run(async () => {
+            await this.db.delete(schema.followingGrants).where(eq(schema.followingGrants.userId, userId))
+            await this.db.delete(schema.followingConnections).where(eq(schema.followingConnections.userId, userId))
+            await this.db.delete(schema.followingSnapshots).where(eq(schema.followingSnapshots.userId, userId))
+            await this.db.delete(schema.followingChanges).where(eq(schema.followingChanges.leaderId, userId))
+            await this.db
+                .delete(schema.followingFollows)
+                .where(eq(schema.followingFollows.followerId, userId))
+            await this.db.delete(schema.followingFollows).where(eq(schema.followingFollows.leaderId, userId))
+            await this.db
+                .delete(schema.followingConsents)
+                .where(and(eq(schema.followingConsents.userId, userId), eq(schema.followingConsents.kind, "leader")))
         })
     }
 }

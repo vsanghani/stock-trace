@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     return (
         <LegalPage
             title="Privacy policy"
-            lastUpdated="12 September 2026"
+            lastUpdated="7 December 2026"
             description={`This policy describes how ${SITE_NAME} handles information when you use the site and the research app.`}
         >
             <h2>Who we are</h2>
@@ -34,10 +34,31 @@ export default function PrivacyPage() {
 
             <h3>Usage that stays on your device</h3>
             <p>
-                Portfolio holdings, P&amp;L trades, correlation inputs, stress-test
-                scenarios and whisper alerts are stored in your browser (local
-                storage). That book is not uploaded to our servers as part of
-                normal use.
+                P&amp;L trades, correlation inputs, stress-test scenarios and whisper
+                alerts that you type in are stored in your browser (local storage).
+                That book is not uploaded to our servers as part of normal use.
+                Following is different: it does not keep brokerage holdings in the
+                browser.
+            </p>
+
+            <h3>Following</h3>
+            <p>
+                Following is an invited preview. Sign-in and read-only brokerage
+                access use SnapTrade, a service of Passiv Inc. Passiv Inc. is the
+                company named in SnapTrade&apos;s End User Terms. For people who
+                are not permanent residents of the United States, those terms are
+                governed by the laws of the Province of New Brunswick and the laws
+                of Canada. SnapTrade&apos;s privacy policy says personal information
+                may also be stored or processed in other countries, including the
+                United States. Following does not use Clerk.
+            </p>
+            <p>
+                Broker-sourced position quantities, and the Plutox prices used to
+                turn them into percentage weights, are stored in Neon Postgres on
+                AWS ap-southeast-2 (Sydney). The application is hosted on Vercel.
+                Dollar balances and brokerage login details are not stored for
+                display. Holdings are shown to other invited testers only after
+                you agree, and only once a snapshot is at least 24 hours old.
             </p>
 
             <h3>Requests you make in the app</h3>
@@ -70,7 +91,9 @@ export default function PrivacyPage() {
                 use, that can include:
             </p>
             <ul>
-                <li>Clerk, for authentication and session management</li>
+                <li>Clerk, for authentication and session management of the research app. Following does not use Clerk.</li>
+                <li>SnapTrade (Passiv Inc., Canada), for Following sign-in and read-only brokerage access</li>
+                <li>Neon Postgres on AWS ap-southeast-2 (Sydney), for Following records</li>
                 <li>Yahoo Finance, for quotes, search and company data</li>
                 <li>
                     Optional providers for sentiment and fundamentals (for example
