@@ -144,9 +144,9 @@ stored for each acceptance is the person, a version constant next to the consent
 of that text, and the time. There is no environment default for those versions.
 
 Real SnapTrade keys do not show one tester's holdings to another unless
-`SNAPTRADE_SHARING_CONSENT_ON_FILE=1`. While user-facing copy still contains square-bracket
-placeholders, `COPY_TRADING_ENABLED` stays off outside mock mode. `npm run check:legal-placeholders`
-exits with an error while those placeholders remain. It is not part of `npm run build`.
+`SNAPTRADE_SHARING_CONSENT_ON_FILE=1`. Following stays off unless `COPY_TRADING_ENABLED` is set.
+`npm run check:legal-placeholders` exits with an error if a square-bracket placeholder is put
+back into the user-facing copy. It is not part of `npm run build`.
 
 Set `DATABASE_URL` to the Neon pooled connection string. Apply `drizzle/0000_following.sql` with
 `npm run db:migrate`. Use `DATABASE_URL_UNPOOLED` (no `-pooler` host) for that command when you

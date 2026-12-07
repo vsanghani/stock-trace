@@ -41,8 +41,8 @@ export function followingRequested(env: Env = process.env): boolean {
 }
 
 /**
- * The flag cannot turn the product on outside mock mode while user-facing
- * placeholders such as [ENTITY NAME, ABN] are still in the copy.
+ * Off unless COPY_TRADING_ENABLED is set. Any other square-bracket gap in the
+ * user-facing copy also keeps it off outside mock mode.
  */
 export function followingEnabled(env: Env = process.env): boolean {
     if (!followingRequested(env)) return false

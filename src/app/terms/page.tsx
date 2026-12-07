@@ -66,7 +66,7 @@ export default function TermsPage() {
                 Following data page. Disconnecting stops Following from reading
                 the account. It does not by itself remove holdings already
                 published to people who follow you. Those stay visible until you
-                delete the brokerage data, or until you ask at [CONTACT EMAIL].
+                delete the brokerage data, or until you ask at support@plutox.site.
                 How we handle that information is described in the{" "}
                 <Link href="/privacy">privacy policy</Link>, which forms part of
                 these terms.
@@ -109,7 +109,8 @@ export default function TermsPage() {
 
             <h2>Contact</h2>
             <p>
-                Questions about these terms are handled by {SITE_NAME}.
+                Questions about these terms are handled by {SITE_NAME}. Write to{" "}
+                <a href="mailto:support@plutox.site">support@plutox.site</a>.
             </p>
         </LegalPage>
     )

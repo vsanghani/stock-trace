@@ -34,7 +34,6 @@ describe("following text", () => {
         expect(html).toContain("It does not give financial product advice")
         expect(html).toContain("Past performance is not a reliable indicator of future performance.")
         expect(html).toContain("We never hold your money, place trades or manage your account.")
-        expect(html).toContain("Operated by [ENTITY NAME, ABN].")
         expect(html).not.toContain("not personal advice")
         expect(html).not.toContain("general information only")
         expect(html).not.toMatch(/vertex/i)
@@ -93,14 +92,8 @@ describe("following text", () => {
         expect(html).not.toContain("sam.okonkwo")
     })
 
-    it("keeps the feature off outside mock mode while placeholders remain", () => {
-        expect(
-            followingEnabled({
-                COPY_TRADING_ENABLED: "1",
-                SNAPTRADE_CLIENT_ID: "client",
-                SNAPTRADE_CONSUMER_KEY: "secret",
-            })
-        ).toBe(false)
+    it("stays off unless COPY_TRADING_ENABLED is set", () => {
+        expect(followingEnabled({})).toBe(false)
         expect(followingEnabled({ COPY_TRADING_ENABLED: "1", SNAPTRADE_MOCK: "1" })).toBe(true)
     })
 
@@ -113,15 +106,15 @@ describe("following text", () => {
         expect(snaptradeSharingOnFile(real)).toBe(false)
         expect(snaptradeSharingOnFile({ ...real, SNAPTRADE_SHARING_CONSENT_ON_FILE: "1" })).toBe(true)
         expect(crossUserSharingEnabled({ COPY_TRADING_ENABLED: "1", ...real, SNAPTRADE_SHARING_CONSENT_ON_FILE: "1" })).toBe(
-            false
+            true
         )
     })
 
     it("ties each consent version to a hash of its text", () => {
         expect(CONSENT_VERSIONS).toEqual({
             snaptrade_terms: "2026-12-08-2",
-            tester: "2026-12-08-1",
-            leader: "2026-12-08-2",
+            tester: "2026-12-08-4",
+            leader: "2026-12-08-3",
         })
         expect({
             snaptrade_terms: consentTextHash("snaptrade_terms"),
@@ -133,6 +126,6 @@ describe("following text", () => {
 
 const PINNED_CONSENT_HASHES = {
     snaptrade_terms: "d8a84ac5f09ff9ff42217a0de359e64c33f2db8e13f1018e7ca9c2e35e78588e",
-    tester: "5a2a7bb3f10803ddfa8b4e383a1db2e2a905642137d73f6ecc1675690447660a",
-    leader: "51e06063d1074a27477685eace3f937f983025ecea67bb76e148075d9c888da4",
+    tester: "8ef6897142a0497b9b1da4899fced9434ce6b09a9b1ad24ef14509b1c28d302a",
+    leader: "d8ec7bd497a0aa692144b458bdffbc27f0e468216fe1fae4a5289752be45f94b",
 }

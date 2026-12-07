@@ -2,7 +2,7 @@ import { STRINGS } from "@/lib/following/copy"
 
 const PLACEHOLDER = /\[[^\]\n]+\]/g
 
-/** Square-bracket gaps such as [ENTITY NAME, ABN] that must be filled before a real launch. */
+/** Square-bracket gaps left in user-facing copy. */
 export function userFacingPlaceholders(
     strings: Record<string, string> = STRINGS
 ): { key: string; placeholder: string }[] {

@@ -126,7 +126,7 @@ export default function PrivacyPage() {
                 tool data in your browser, and request access or deletion of
                 account information. Invited Following testers can disconnect a
                 brokerage or delete brokerage data on the Following data page.
-                They can also ask at [CONTACT EMAIL] once that address exists.
+                They can also ask at support@plutox.site.
                 Disconnecting a brokerage stops Following from reading the account.
                 Already published holdings stay visible until the tester deletes
                 the brokerage data or Plutox actions a request. Where a
@@ -150,7 +150,8 @@ export default function PrivacyPage() {
 
             <h2>Contact</h2>
             <p>
-                Privacy questions about this policy are handled by {SITE_NAME}. See
+                Privacy questions about this policy are handled by {SITE_NAME}. Write
+                to <a href="mailto:support@plutox.site">support@plutox.site</a>. See
                 also our <Link href="/terms">terms of use</Link>.
             </p>
         </LegalPage>
