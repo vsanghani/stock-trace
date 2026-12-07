@@ -12,7 +12,7 @@ export default function TermsPage() {
     return (
         <LegalPage
             title="Terms of use"
-            lastUpdated="12 September 2026"
+            lastUpdated="7 December 2026"
             description={`These terms govern access to ${SITE_NAME}. By using the site you agree to them.`}
         >
             <h2>The service</h2>
@@ -56,11 +56,20 @@ export default function TermsPage() {
 
             <h2>Your data</h2>
             <p>
-                Holdings, trades and alerts you enter are stored in your browser
-                unless a feature says otherwise. You retain responsibility for
-                that information. How we handle account and usage data is
-                described in the <Link href="/privacy">privacy policy</Link>,
-                which forms part of these terms.
+                Trades and alerts you type into the research tools are stored in
+                your browser. Following does not work that way. If you join the
+                invited Following preview, brokerage position quantities are read
+                through SnapTrade (Passiv Inc., Canada) and stored by {SITE_NAME}{" "}
+                in Neon Postgres on AWS ap-southeast-2 (Sydney). Following does
+                not use Clerk, does not place trades, and does not hold funds.
+                You can disconnect a brokerage or delete brokerage data on the
+                Following data page. Disconnecting stops Following from reading
+                the account. It does not by itself remove holdings already
+                published to people who follow you. Those stay visible until you
+                delete the brokerage data, or until you ask at support@plutox.site.
+                How we handle that information is described in the{" "}
+                <Link href="/privacy">privacy policy</Link>, which forms part of
+                these terms.
             </p>
 
             <h2>Intellectual property</h2>
@@ -100,7 +109,8 @@ export default function TermsPage() {
 
             <h2>Contact</h2>
             <p>
-                Questions about these terms are handled by {SITE_NAME}.
+                Questions about these terms are handled by {SITE_NAME}. Write to{" "}
+                <a href="mailto:support@plutox.site">support@plutox.site</a>.
             </p>
         </LegalPage>
     )

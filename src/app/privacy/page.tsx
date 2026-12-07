@@ -12,7 +12,7 @@ export default function PrivacyPage() {
     return (
         <LegalPage
             title="Privacy policy"
-            lastUpdated="12 September 2026"
+            lastUpdated="7 December 2026"
             description={`This policy describes how ${SITE_NAME} handles information when you use the site and the research app.`}
         >
             <h2>Who we are</h2>
@@ -34,10 +34,32 @@ export default function PrivacyPage() {
 
             <h3>Usage that stays on your device</h3>
             <p>
-                Portfolio holdings, P&amp;L trades, correlation inputs, stress-test
-                scenarios and whisper alerts are stored in your browser (local
-                storage). That book is not uploaded to our servers as part of
-                normal use.
+                P&amp;L trades, correlation inputs, stress-test scenarios and whisper
+                alerts that you type in are stored in your browser (local storage).
+                That book is not uploaded to our servers as part of normal use.
+                Following is different: it does not keep brokerage holdings in the
+                browser.
+            </p>
+
+            <h3>Following</h3>
+            <p>
+                Following is an invited preview. Sign-in and read-only brokerage
+                access use SnapTrade, a service of Passiv Inc. Passiv Inc. is the
+                company named in SnapTrade&apos;s End User Terms. For people who
+                are not permanent residents of the United States, those terms are
+                governed by the laws of the Province of New Brunswick and the laws
+                of Canada. SnapTrade&apos;s privacy policy says personal information
+                may also be stored or processed in other countries, including the
+                United States. Following does not use Clerk.
+            </p>
+            <p>
+                Broker-sourced position quantities, and the Plutox prices used to
+                turn them into percentage weights, are stored in Neon Postgres on
+                AWS ap-southeast-2 (Sydney). The application is hosted on Vercel.
+                Vercel may process information outside Australia, including in the
+                United States. Dollar balances and brokerage login details are not stored for
+                display. Holdings are shown to other invited testers only after
+                you agree, and only once a snapshot is at least 24 hours old.
             </p>
 
             <h3>Requests you make in the app</h3>
@@ -51,8 +73,10 @@ export default function PrivacyPage() {
             <h2>Cookies and similar technology</h2>
             <p>
                 We use cookies and similar storage that Clerk needs to create and
-                maintain a session, plus your theme preference in the browser. We
-                do not run a separate advertising cookie program on {SITE_NAME}.
+                maintain a session for the research app, plus your theme preference
+                in the browser. Following uses an httpOnly session cookie named
+                plutox_following to keep an invited tester signed in. We do not run
+                a separate advertising cookie program on {SITE_NAME}.
             </p>
 
             <h2>How we use information</h2>
@@ -70,14 +94,16 @@ export default function PrivacyPage() {
                 use, that can include:
             </p>
             <ul>
-                <li>Clerk, for authentication and session management</li>
+                <li>Clerk, for authentication and session management of the research app. Following does not use Clerk.</li>
+                <li>SnapTrade (Passiv Inc., Canada), for Following sign-in and read-only brokerage access</li>
+                <li>Neon Postgres on AWS ap-southeast-2 (Sydney), for Following records</li>
                 <li>Yahoo Finance, for quotes, search and company data</li>
                 <li>
                     Optional providers for sentiment and fundamentals (for example
                     OpenRouter, Alpha Vantage and Financial Modeling Prep) when those
                     integrations are enabled
                 </li>
-                <li>Our hosting provider, to serve the application</li>
+                <li>Vercel, to host the application, which may process information outside Australia, including in the United States.</li>
             </ul>
             <p>
                 Those parties process data under their own terms. Market data they
@@ -88,22 +114,31 @@ export default function PrivacyPage() {
             <p>
                 Account records last for as long as your account remains open.
                 Browser-stored tools last until you clear site data or remove them
-                in the product. Server logs are kept only as long as needed to
-                operate and secure the service.
+                in the product. Following brokerage records are kept for the preview
+                unless the tester deletes them or access ends, subject to records
+                Plutox must keep by law. Server logs are kept only as long as needed
+                to operate and secure the service.
             </p>
 
             <h2>Your choices</h2>
             <p>
                 You can close your account through the account menu, clear local
                 tool data in your browser, and request access or deletion of
-                account information. Where a data-protection law gives you further
-                rights, we will honour a valid request.
+                account information. Invited Following testers can disconnect a
+                brokerage or delete brokerage data on the Following data page.
+                They can also ask at support@plutox.site.
+                Disconnecting a brokerage stops Following from reading the account.
+                Already published holdings stay visible until the tester deletes
+                the brokerage data or Plutox actions a request. Where a
+                data-protection law gives you further rights, we will honour a
+                valid request.
             </p>
 
             <h2>Children</h2>
             <p>
                 {SITE_NAME} is not directed at children under 16, and we do not
-                knowingly collect personal information from them.
+                knowingly collect personal information from them. Invited testers
+                for Following must be 18 or older.
             </p>
 
             <h2>Changes</h2>
@@ -115,7 +150,8 @@ export default function PrivacyPage() {
 
             <h2>Contact</h2>
             <p>
-                Privacy questions about this policy are handled by {SITE_NAME}. See
+                Privacy questions about this policy are handled by {SITE_NAME}. Write
+                to <a href="mailto:support@plutox.site">support@plutox.site</a>. See
                 also our <Link href="/terms">terms of use</Link>.
             </p>
         </LegalPage>
