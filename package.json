@@ -16,6 +16,11 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^7.9.1",
+    "@perspective-dev/client": "^5.11.0",
+    "@perspective-dev/server": "^5.11.0",
+    "@perspective-dev/viewer": "^5.11.0",
+    "@perspective-dev/viewer-charts": "^5.11.0",
+    "@perspective-dev/viewer-datagrid": "^5.11.0",
     "@tailwindcss/typography": "^0.5.19",
     "@vercel/functions": "^3.12.1",
     "clsx": "^2.1.1",

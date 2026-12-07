@@ -41,3 +41,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .clerk/
+
+# Copied from @perspective-dev packages when Next starts. Do not commit the binaries.
+/public/perspective/*.wasm

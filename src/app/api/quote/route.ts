@@ -1,46 +1,48 @@
 import { NextResponse } from "next/server"
 import YahooFinance from "yahoo-finance2"
 
+import {
+    QUOTE_FIELDS,
+    createInflightGate,
+    resolveQuoteQuery,
+    type QuoteHttpResult,
+    type QuoteLookup,
+} from "@/lib/quotes/market-quote"
+
 const yahooFinance = new YahooFinance({ suppressNotices: ["yahooSurvey"] })
 
-const TICKER = /^[A-Za-z0-9.\-^]{1,12}$/
+const lookup: QuoteLookup = {
+    quote(symbols) {
+        if (symbols.length === 1) {
+            return yahooFinance.quote(symbols[0], { fields: [...QUOTE_FIELDS] })
+        }
+        return yahooFinance.quote(symbols, { fields: [...QUOTE_FIELDS] })
+    },
+}
+
+const gate = createInflightGate<QuoteHttpResult>()
+
+export const dynamic = "force-dynamic"
 
 /**
- * Latest spot price only. Public so the options calculator can prefill a
- * ticker without a session. No fundamentals and no paid data source.
+ * Latest Yahoo quotes. `?ticker=` stays the single-symbol shape the options
+ * calculator reads. `?tickers=AAPL,BHP.AX` returns a batch for the lab board.
  */
 export async function GET(request: Request) {
-    const ticker = new URL(request.url).searchParams.get("ticker")?.trim() ?? ""
-
-    if (!TICKER.test(ticker)) {
-        return NextResponse.json({ error: "A ticker symbol is required" }, { status: 400 })
-    }
-
+    const url = new URL(request.url)
+    const key = url.searchParams.toString()
     try {
-        const quote = await yahooFinance.quote(ticker.toUpperCase())
-        const price = quote.regularMarketPrice
-        if (typeof price !== "number" || !Number.isFinite(price)) {
-            return NextResponse.json({ error: `No price for ${ticker.toUpperCase()}` }, { status: 404 })
-        }
-
-        const printedAt = quote.regularMarketTime
-        const asOf =
-            printedAt instanceof Date
-                ? printedAt.toISOString()
-                : typeof printedAt === "number" || typeof printedAt === "string"
-                  ? new Date(printedAt).toISOString()
-                  : null
-
-        return NextResponse.json({
-            symbol: quote.symbol ?? ticker.toUpperCase(),
-            name: quote.shortName || quote.longName || ticker.toUpperCase(),
-            price,
-            currency: quote.currency || "USD",
-            asOf: asOf && !Number.isNaN(new Date(asOf).getTime()) ? asOf : null,
-            timeZone: quote.exchangeTimezoneName || "UTC",
+        const result = await gate(key, () => resolveQuoteQuery(url.searchParams, lookup))
+        return NextResponse.json(result.body, {
+            status: result.status,
+            headers: { "Cache-Control": "no-store" },
         })
     } catch (error) {
-        console.error(`Spot lookup failed for ${ticker}:`, error)
-        return NextResponse.json({ error: `No price for ${ticker.toUpperCase()}` }, { status: 404 })
+        console.error("Spot lookup failed:", error)
+        const ticker = url.searchParams.get("ticker")?.trim().toUpperCase() || "ticker"
+        return NextResponse.json(
+            { error: `No price for ${ticker}` },
+            { status: 404, headers: { "Cache-Control": "no-store" } }
+        )
     }
 }
