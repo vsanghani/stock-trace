@@ -154,6 +154,7 @@ export const NON_INDEXABLE_PATHS = [
     "/stress-test",
     "/whisper-alerts",
     "/backtest",
+    "/lab",
     "/sign-in",
     "/sign-up",
     "/following",

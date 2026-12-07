@@ -245,6 +245,20 @@ body:has(.skip-link:focus) main {
   display: none;
 }
 
+/* Perspective viewer on /lab/perspective. Height is required or the element collapses. */
+.perspective-host {
+  height: min(72vh, 820px);
+  min-height: 28rem;
+}
+
+.perspective-host perspective-viewer {
+  --psp--background-color: var(--background);
+  --psp--color: var(--foreground);
+  --psp-inactive--color: var(--muted-foreground);
+  --psp-inactive--border-color: var(--border);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;

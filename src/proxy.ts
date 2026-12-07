@@ -26,12 +26,14 @@ const isPublicRoute = createRouteMatcher([
   "/api/following/nav",
   "/api/search",
   "/api/quote",
+  "/lab(.*)",
+  "/perspective/(.*)",
   "/robots.txt",
   "/sitemap.xml",
 ]);
 
-/** Auth screens stay reachable, but they are not pages we want in a search index. */
-const isAuthPage = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)"]);
+/** Auth screens and the unlisted lab stay reachable, but they are not for a search index. */
+const isNoindexPublic = createRouteMatcher(["/sign-in(.*)", "/sign-up(.*)", "/lab(.*)"]);
 
 const NOINDEX = "noindex, nofollow";
 
@@ -88,7 +90,7 @@ function proxyWithoutClerk(request: NextRequest): NextResponse {
   if (redirected) return redirected;
 
   if (isPublicRoute(request)) {
-    if (isAuthPage(request)) return withNoindex(NextResponse.next());
+    if (isNoindexPublic(request)) return withNoindex(NextResponse.next());
     return NextResponse.next();
   }
 
@@ -111,7 +113,7 @@ const clerkProxy = clerkMiddleware(async (auth, request) => {
   if (redirected) return redirected;
 
   if (isPublicRoute(request)) {
-    if (isAuthPage(request)) {
+    if (isNoindexPublic(request)) {
       return withNoindex(NextResponse.next());
     }
     return;
@@ -139,7 +141,7 @@ export default function proxy(request: NextRequest, event: NextFetchEvent) {
 
 export const config = {
   matcher: [
-    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
+    "/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|wasm|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     "/(api|trpc)(.*)",
   ],
 };

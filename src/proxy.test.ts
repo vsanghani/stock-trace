@@ -41,12 +41,17 @@ describe("proxy without clerk keys", () => {
             expect(response.headers.get("x-middleware-next"), path).toBe("1")
         }
 
-        for (const path of ["/sign-in", "/sign-up", "/sign-in/factor-one"]) {
+        for (const path of ["/sign-in", "/sign-up", "/sign-in/factor-one", "/lab/perspective"]) {
             const response = await run(path)
             expect(response.status, path).toBe(200)
             expect(response.headers.get("x-middleware-next"), path).toBe("1")
             expect(response.headers.get("x-robots-tag"), path).toBe("noindex, nofollow")
         }
+
+        const wasm = await run("/perspective/perspective-server.wasm")
+        expect(wasm.status).toBe(200)
+        expect(wasm.headers.get("x-middleware-next")).toBe("1")
+        expect(wasm.headers.get("x-robots-tag")).toBeNull()
 
         const playbook = await run("/tutorials")
         expect(playbook.status).toBe(308)
