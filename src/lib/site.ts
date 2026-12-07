@@ -156,6 +156,7 @@ export const NON_INDEXABLE_PATHS = [
     "/backtest",
     "/sign-in",
     "/sign-up",
+    "/following",
 ] as const
 
 const privateRobots: Metadata["robots"] = {

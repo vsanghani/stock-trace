@@ -5,7 +5,7 @@ import { PLAYBOOK_REDIRECTS } from "./src/lib/playbook-redirects";
 warnMissingEnv();
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  serverExternalPackages: ["pg"],
   images: {
     remotePatterns: [
       {

@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/following-sync",
+      "schedule": "15 22 * * *"
+    }
+  ]
+}
